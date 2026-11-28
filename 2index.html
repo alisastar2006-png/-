@@ -1,0 +1,2783 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lingua Universalis — Тренажёр по общему языкознанию (МГЛУ)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       ДИЗАЙН-ТОКЕНЫ И ТЕМЫ (DARK ACADEMIA / EDITORIAL MINIMALISM)
+       ========================================================================== */
+    :root {
+      --bg-primary: #F4F3EE;
+      --bg-secondary: #EAE7DF;
+      --bg-card: #FAF9F6;
+      --bg-elevated: #FFFFFF;
+      --text-primary: #181516;
+      --text-secondary: #4A4244;
+      --text-muted: #766B6E;
+      --accent-burgundy: #300A14;
+      --accent-burgundy-hover: #4B1120;
+      --accent-burgundy-soft: rgba(48, 10, 20, 0.08);
+      --accent-navy: #071C32;
+      --accent-navy-soft: rgba(7, 28, 50, 0.08);
+      --accent-gold: #C5A059;
+      --accent-gold-dark: #9B7936;
+      --accent-gold-soft: rgba(197, 160, 89, 0.16);
+      --border-color: rgba(48, 10, 20, 0.14);
+      --border-strong: rgba(48, 10, 20, 0.28);
+      --success: #1E5631;
+      --success-soft: rgba(30, 86, 49, 0.12);
+      --warning: #9A6700;
+      --warning-soft: rgba(154, 103, 0, 0.12);
+      --danger: #8B1E24;
+      --danger-soft: rgba(139, 30, 36, 0.12);
+      --shadow-sm: 0 2px 8px rgba(7, 28, 50, 0.05);
+      --shadow-md: 0 8px 24px rgba(7, 28, 50, 0.08);
+      --shadow-lg: 0 16px 40px rgba(48, 10, 20, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #120D10;
+      --bg-secondary: #1A1317;
+      --bg-card: #1F171B;
+      --bg-elevated: #281E23;
+      --text-primary: #F4F3EE;
+      --text-secondary: #CEC7C9;
+      --text-muted: #988D90;
+      --accent-burgundy: #781D35;
+      --accent-burgundy-hover: #962543;
+      --accent-burgundy-soft: rgba(120, 29, 53, 0.25);
+      --accent-navy: #14365C;
+      --accent-navy-soft: rgba(20, 54, 92, 0.35);
+      --accent-gold: #D4AF6A;
+      --accent-gold-dark: #E2C385;
+      --accent-gold-soft: rgba(212, 175, 106, 0.16);
+      --border-color: rgba(212, 175, 106, 0.18);
+      --border-strong: rgba(212, 175, 106, 0.36);
+      --success: #4CAF70;
+      --success-soft: rgba(76, 175, 112, 0.16);
+      --warning: #E5A93B;
+      --warning-soft: rgba(229, 169, 59, 0.16);
+      --danger: #E05A61;
+      --danger-soft: rgba(224, 90, 97, 0.16);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      font-size: 15px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    /* ==========================================================================
+       ШАПКА И НАВИГАЦИЯ
+       ========================================================================== */
+    .header {
+      background: linear-gradient(135deg, #300A14 0%, #071C32 100%);
+      color: #F4F3EE;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .header-top {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid #C5A059;
+      background: rgba(197, 160, 89, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: #C5A059;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.45rem;
+      color: #F4F3EE;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.78rem;
+      color: #C5A059;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(244, 243, 238, 0.08);
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      font-size: 0.82rem;
+      color: #F4F3EE;
+    }
+
+    .stat-pill strong {
+      color: #C5A059;
+    }
+
+    .btn-icon {
+      background: rgba(244, 243, 238, 0.1);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      color: #F4F3EE;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .btn-icon:hover {
+      background: rgba(197, 160, 89, 0.22);
+      border-color: #C5A059;
+    }
+
+    /* Навигационные вкладки */
+    .nav-bar {
+      background: rgba(7, 28, 50, 0.65);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 4px;
+    }
+
+    .nav-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: rgba(244, 243, 238, 0.78);
+      padding: 12px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-tab:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-tab.active {
+      color: #C5A059;
+      border-bottom-color: #C5A059;
+      background: rgba(197, 160, 89, 0.1);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       ОСНОВНОЙ КОНТЕЙНЕР И ОБЩИЕ КОМПОНЕНТЫ
+       ========================================================================== */
+    .main-wrapper {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+      flex: 1;
+    }
+
+    .section-view {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-gold-dark);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      max-width: 720px;
+      margin-top: 6px;
+    }
+
+    /* Кнопки */
+    .btn {
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-burgundy);
+      color: #F4F3EE;
+      border-color: var(--accent-burgundy);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-burgundy-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-navy {
+      background-color: var(--accent-navy);
+      color: #F4F3EE;
+    }
+
+    .btn-navy:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-gold);
+      background-color: var(--accent-gold-soft);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* Прогресс-бар */
+    .progress-wrap {
+      background: var(--bg-secondary);
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+      width: 100%;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-burgundy), var(--accent-gold));
+      transition: width 0.4s ease;
+    }
+
+    /* ==========================================================================
+       РЕЖИМ 1: СПРАВОЧНИК И ШПАРГАЛКИ (БИЛЕТЫ)
+       ========================================================================== */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 16px 11px 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px var(--accent-gold-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .pill:hover {
+      border-color: var(--accent-gold);
+      color: var(--text-primary);
+    }
+
+    .pill.active {
+      background: var(--accent-burgundy);
+      color: #F4F3EE;
+      border-color: var(--accent-burgundy);
+    }
+
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 480px) {
+      .terms-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .term-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .term-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-gold);
+    }
+
+    .term-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .term-badge {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--accent-navy-soft);
+      color: var(--accent-navy);
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .term-badge {
+      color: #93C5FD;
+    }
+
+    .fav-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .fav-btn.active {
+      background: var(--accent-gold-soft);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold-dark);
+      font-weight: 600;
+    }
+
+    .term-title {
+      font-size: 1.42rem;
+      color: var(--text-primary);
+    }
+
+    .academic-quote {
+      border-left: 3px solid var(--accent-burgundy);
+      padding: 10px 14px;
+      background: var(--bg-secondary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .quote-author {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-gold-dark);
+      font-style: italic;
+    }
+
+    .simple-explain {
+      background: var(--success-soft);
+      border: 1px solid rgba(30, 86, 49, 0.22);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.88rem;
+    }
+
+    .simple-explain strong {
+      color: var(--success);
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    .mnemonic-box {
+      background: var(--accent-gold-soft);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .mnemonic-box strong {
+      color: var(--accent-gold-dark);
+    }
+
+    /* ==========================================================================
+       РЕЖИМ 2: 3D ФЛЕШ-КАРТОЧКИ
+       ========================================================================== */
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-card);
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      margin-bottom: 24px;
+    }
+
+    .select-styled {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+    }
+
+    .flashcard-stage {
+      max-width: 720px;
+      margin: 0 auto;
+      perspective: 1400px;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .flashcard-inner.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: var(--bg-elevated);
+      border-color: var(--accent-gold);
+    }
+
+    .fc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .fc-center {
+      text-align: center;
+      margin: auto 0;
+      padding: 16px 0;
+    }
+
+    .fc-center h2 {
+      font-size: 2.2rem;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .fc-back-content {
+      text-align: left;
+      overflow-y: auto;
+      max-height: 240px;
+      padding-right: 4px;
+    }
+
+    .fc-actions {
+      max-width: 720px;
+      margin: 22px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .fc-actions {
+        grid-template-columns: 1fr;
+      }
+      .flashcard-face {
+        padding: 20px;
+      }
+    }
+
+    .rate-btn {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .rate-btn span.kbd {
+      font-size: 0.72rem;
+      opacity: 0.75;
+      font-weight: 400;
+    }
+
+    .rate-hard {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(139, 30, 36, 0.3);
+    }
+
+    .rate-hard:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .rate-mid {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: rgba(154, 103, 0, 0.3);
+    }
+
+    .rate-mid:hover {
+      background: var(--warning);
+      color: #fff;
+    }
+
+    .rate-easy {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: rgba(30, 86, 49, 0.3);
+    }
+
+    .rate-easy:hover {
+      background: var(--success);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       РЕЖИМ 3: УЧЁНЫЕ, ШКОЛЫ И ТРУДЫ
+       ========================================================================== */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-secondary);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    .mode-btn {
+      padding: 8px 16px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mode-btn.active {
+      background: var(--accent-burgundy);
+      color: #F4F3EE;
+    }
+
+    .matching-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .matching-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-col-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .match-item {
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.9rem;
+      text-align: left;
+      color: var(--text-primary);
+    }
+
+    .match-item:hover:not(.matched) {
+      border-color: var(--accent-gold);
+      transform: translateX(2px);
+    }
+
+    .match-item.selected {
+      background: var(--accent-navy);
+      color: #F4F3EE;
+      border-color: var(--accent-gold);
+    }
+
+    .match-item.matched {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+      cursor: default;
+      opacity: 0.78;
+    }
+
+    .match-item.error {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* ==========================================================================
+       РЕЖИМ 4: ГЕНЕАЛОГИЧЕСКАЯ КАРТА И ТРЕНАЖЁР СЕМЕЙ
+       ========================================================================== */
+    .families-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .families-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .family-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .family-header {
+      padding: 15px 18px;
+      background: var(--bg-secondary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .family-header:hover {
+      background: var(--accent-gold-soft);
+    }
+
+    .family-header h3 {
+      font-size: 1.3rem;
+      color: var(--text-primary);
+    }
+
+    .family-body {
+      padding: 16px 18px;
+      display: none;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.9rem;
+    }
+
+    .family-card.open .family-body {
+      display: block;
+    }
+
+    .branch-item {
+      margin-bottom: 10px;
+      padding-left: 12px;
+      border-left: 2px solid var(--accent-gold);
+    }
+
+    .branch-item strong {
+      color: var(--accent-burgundy);
+    }
+
+    [data-theme="dark"] .branch-item strong {
+      color: var(--accent-gold);
+    }
+
+    .trap-alert {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--warning-soft);
+      border-left: 3px solid var(--warning);
+      border-radius: 4px;
+      font-size: 0.84rem;
+    }
+
+    .trainer-panel {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 130px;
+    }
+
+    .lang-target {
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      color: var(--accent-burgundy);
+      margin: 12px 0;
+      padding: 14px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      border: 1px dashed var(--border-strong);
+    }
+
+    [data-theme="dark"] .lang-target {
+      color: var(--accent-gold);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .option-btn {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+    }
+
+    .option-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      background: var(--bg-secondary);
+      border-left: 3px solid var(--accent-navy);
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    /* ==========================================================================
+       РЕЖИМ 5: ЭКЗАМЕНАЦИОННЫЙ СИМУЛЯТОР
+       ========================================================================== */
+    .exam-ticket-box {
+      background: var(--bg-card);
+      border: 2px solid var(--accent-gold);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .ticket-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    .timer-badge {
+      font-family: monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: var(--accent-navy);
+      color: #C5A059;
+    }
+
+    .ticket-q-block {
+      margin-bottom: 20px;
+      padding: 16px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--accent-burgundy);
+    }
+
+    .ticket-q-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-gold-dark);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .ticket-q-text {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .ticket-answer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .ticket-answer.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      max-width: 820px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-md);
+    }
+
+    .grade-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 3px solid var(--accent-gold);
+      background: var(--accent-burgundy);
+      color: #C5A059;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-family: var(--font-serif);
+    }
+
+    .grade-circle strong {
+      font-size: 2.4rem;
+      line-height: 1;
+    }
+
+    .grade-circle span {
+      font-size: 0.72rem;
+      font-family: var(--font-sans);
+      text-transform: uppercase;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА ПРИЛОЖЕНИЯ -->
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-emblem">ΛΨ</div>
+        <div class="brand-text">
+          <h1>Lingua Universalis</h1>
+          <span>Общее языкознание • Тренажёр МГЛУ</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="stat-pill" title="Прогресс изучения карточек">
+          <span>Освоено:</span>
+          <strong id="globalMasteredCount">0 / 0</strong>
+        </div>
+        <div class="stat-pill" title="Сложные термины в избранном">
+          <span>Сложные:</span>
+          <strong id="globalFavCount">0</strong>
+        </div>
+        <button class="btn-icon" id="themeToggleBtn" type="button" aria-label="Переключить тему">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Ночная библиотека</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-bar" aria-label="Разделы тренажёра">
+      <div class="nav-container">
+        <button class="nav-tab active" data-tab="reference">1. Справочник и шпаргалки</button>
+        <button class="nav-tab" data-tab="flashcards">2. Флеш-карточки (3D)</button>
+        <button class="nav-tab" data-tab="scholars">3. Учёные, школы и труды</button>
+        <button class="nav-tab" data-tab="families">4. Генеалогия и семьи языков</button>
+        <button class="nav-tab" data-tab="exam">5. Экзаменационный симулятор</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="main-wrapper">
+
+    <!-- ======================================================================
+         РАЗДЕЛ 1: СПРАВОЧНИК И ШПАРГАЛКИ (БИЛЕТЫ)
+         ====================================================================== -->
+    <section id="view-reference" class="section-view active">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Академическая база знаний</div>
+          <h2 class="section-title">Справочник терминов и шпаргалки по билетам</h2>
+          <p class="section-desc">Точные формулировки из классических университетских учебников с указанием авторов, пояснения «простыми словами» и мнемонические ассоциации для быстрого запоминания.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" id="resetProgressBtn" type="button">Сбросить прогресс</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="refSearchInput" class="search-input" placeholder="Поиск по термину, определению или фамилии учёного (например: Соссюр, фузия, изоглосса)..." />
+        </div>
+        <button class="btn btn-outline" id="toggleOnlyFavRefBtn" type="button">★ Только сложные (<span id="refFavCounter">0</span>)</button>
+      </div>
+
+      <div class="filter-pills" id="refCategoryPills"></div>
+
+      <div class="terms-grid" id="termsGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         РАЗДЕЛ 2: ФЛЕШ-КАРТОЧКИ (ИНТЕРВАЛЬНОЕ ПОВТОРЕНИЕ)
+         ====================================================================== -->
+    <section id="view-flashcards" class="section-view">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Активное припоминание</div>
+          <h2 class="section-title">3D Флеш-карточки и интервальное повторение</h2>
+          <p class="section-desc">Нажмите на карточку или клавишу <strong>Пробел</strong>, чтобы перевернуть. Оцените уровень запоминания клавишами <strong>1</strong>, <strong>2</strong> или <strong>3</strong>.</p>
+        </div>
+      </div>
+
+      <div class="flashcard-controls">
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <select id="fcCategorySelect" class="select-styled" aria-label="Фильтр по разделу"></select>
+          <select id="fcDirectionSelect" class="select-styled" aria-label="Направление карточки">
+            <option value="term-to-def">Термин → Определение</option>
+            <option value="def-to-term">Определение → Термин</option>
+          </select>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.86rem; cursor:pointer;">
+            <input type="checkbox" id="fcOnlyHardCheck" />
+            Только сложные и неизученные
+          </label>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; min-width:220px;">
+          <span id="fcProgressText" style="font-size:0.84rem; font-weight:600; white-space:nowrap;">Карточка 1 из 1</span>
+          <div class="progress-wrap">
+            <div class="progress-fill" id="fcProgressBar" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard-stage" id="flashcardStage">
+        <div class="flashcard-inner" id="flashcardInner" tabindex="0" role="button" aria-label="Перевернуть карточку">
+          <div class="flashcard-face flashcard-front">
+            <div class="fc-meta">
+              <span id="fcFrontBadge" class="term-badge">Раздел</span>
+              <span id="fcStatusTag">Новая</span>
+            </div>
+            <div class="fc-center">
+              <h2 id="fcFrontTitle">Загрузка...</h2>
+              <p id="fcFrontHint" style="color: var(--text-muted); font-size: 0.88rem;">Нажмите на карточку или Пробел, чтобы увидеть ответ</p>
+            </div>
+            <div class="fc-meta">
+              <span>Клик / Пробел — переворот</span>
+              <button type="button" class="fav-btn" id="fcFavToggleBtn">★ В сложные</button>
+            </div>
+          </div>
+
+          <div class="flashcard-face flashcard-back">
+            <div class="fc-meta">
+              <span id="fcBackTitle" style="font-weight:700; color:var(--accent-gold-dark);">Термин</span>
+              <span id="fcBackAuthor" style="font-style:italic;">Автор</span>
+            </div>
+            <div class="fc-back-content" id="fcBackContent"></div>
+            <div class="fc-meta">
+              <span>Оцените, насколько точно вы вспомнили формулировку</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-actions">
+        <button type="button" class="rate-btn rate-hard" data-rate="hard">
+          <span>Не помню</span>
+          <span class="kbd">Клавиша 1 • Повторить скоро</span>
+        </button>
+        <button type="button" class="rate-btn rate-mid" data-rate="mid">
+          <span>Сомневаюсь</span>
+          <span class="kbd">Клавиша 2 • Закрепить ещё раз</span>
+        </button>
+        <button type="button" class="rate-btn rate-easy" data-rate="easy">
+          <span>Знаю точно</span>
+          <span class="kbd">Клавиша 3 • Освоено</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         РАЗДЕЛ 3: УЧЁНЫЕ, ШКОЛЫ И ТРУДЫ
+         ====================================================================== -->
+    <section id="view-scholars" class="section-view">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">История лингвистических учений</div>
+          <h2 class="section-title">Учёные, научные школы и ключевые труды</h2>
+          <p class="section-desc">На экзамене критически важно безошибочно называть полные ФИО лингвистов, их школы и фундаментальные концепции.</p>
+        </div>
+      </div>
+
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" data-scholar-mode="pairs">Соединение пар (Клик-матчинг)</button>
+        <button type="button" class="mode-btn" data-scholar-mode="quiz">Квиз по концепциям и трудам</button>
+      </div>
+
+      <!-- Подрежим 3А: Соединение пар -->
+      <div id="scholarPairsView">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+          <p style="font-size:0.9rem; color:var(--text-secondary);">Выберите <strong>лингвиста</strong> в левой колонке, а затем соответствующую <strong>школу, труд или концепцию</strong> в правой.</p>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span class="stat-pill" style="background:var(--bg-card); color:var(--text-primary);">Решено раундов: <strong id="pairsRoundsCount">0</strong></span>
+            <button type="button" class="btn btn-outline btn-sm" id="newPairsRoundBtn">Новые 6 пар</button>
+          </div>
+        </div>
+        <div class="matching-grid">
+          <div class="match-col">
+            <div class="match-col-title">Учёные-лингвисты (ФИО)</div>
+            <div id="matchLeftCol" class="match-col"></div>
+          </div>
+          <div class="match-col">
+            <div class="match-col-title">Школа / Труд / Ключевая идея</div>
+            <div id="matchRightCol" class="match-col"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Подрежим 3Б: Квиз по учёным -->
+      <div id="scholarQuizView" style="display:none;">
+        <div class="quiz-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span class="term-badge" id="sqCategoryBadge">Персоналии и школы</span>
+            <span style="font-size:0.84rem; color:var(--text-muted);">Счёт: <strong id="sqScoreText">0 / 0</strong></span>
+          </div>
+          <h3 id="sqQuestionText" style="font-size:1.55rem; margin-bottom:16px;">Вопрос...</h3>
+          <div class="options-list" id="sqOptionsList"></div>
+          <div class="feedback-box" id="sqFeedbackBox"></div>
+          <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+            <button type="button" class="btn btn-primary" id="sqNextBtn" style="display:none;">Следующий вопрос →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         РАЗДЕЛ 4: ГЕНЕАЛОГИЧЕСКАЯ КАРТА И ТРЕНАЖЁР СЕМЕЙ
+         ====================================================================== -->
+    <section id="view-families" class="section-view">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Генеалогическая классификация</div>
+          <h2 class="section-title">Языковые семьи мира и тренажёр «Ловушки экзамена»</h2>
+          <p class="section-desc">Изучите древовидную структуру языковых семей с ветвями, подгруппами и ареалами слева и тренируйте безошибочное определение семьи и ветви справа.</p>
+        </div>
+      </div>
+
+      <div class="families-layout">
+        <!-- Левая колонка: интерактивное дерево семей -->
+        <div>
+          <div class="search-box" style="margin-bottom:14px;">
+            <span class="search-icon">🌍</span>
+            <input type="text" id="familySearchInput" class="search-input" placeholder="Найти язык, ветвь или семью (например: осетинский, венгерский, банту, баскский)..." />
+          </div>
+          <div id="familiesAccordion"></div>
+        </div>
+
+        <!-- Правая колонка: тренажёр -->
+        <aside class="trainer-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="term-badge">Тренажёр классификации</span>
+            <span style="font-size:0.84rem; color:var(--text-muted);">Верно: <strong id="famScoreText">0 / 0</strong></span>
+          </div>
+          <p style="margin-top:12px; font-size:0.9rem; color:var(--text-secondary);">Определите генеалогическую семью и ветвь (группу) данного языка:</p>
+          <div class="lang-target" id="famTargetLang">Венгерский язык</div>
+          <div class="options-list" id="famOptionsList"></div>
+          <div class="feedback-box" id="famFeedbackBox"></div>
+          <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
+            <label style="font-size:0.8rem; color:var(--text-muted); display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" id="famOnlyTrapsCheck" />
+              Только языки-ловушки
+            </label>
+            <button type="button" class="btn btn-primary btn-sm" id="famNextBtn">Следующий язык →</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         РАЗДЕЛ 5: ЭКЗАМЕНАЦИОННЫЙ СИМУЛЯТОР
+         ====================================================================== -->
+    <section id="view-exam" class="section-view">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Боевая проверка знаний</div>
+          <h2 class="section-title">Экзаменационный симулятор МГЛУ</h2>
+          <p class="section-desc">Вытяните полноценный билет (2 теоретических вопроса + 1 практическое задание с разбором) или пройдите итоговый экзаменационный тест из 20 вопросов на оценку.</p>
+        </div>
+      </div>
+
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" data-exam-mode="ticket">Тянуть экзаменационный билет</button>
+        <button type="button" class="mode-btn" data-exam-mode="blitz">Экзаменационный тест (20 вопросов)</button>
+      </div>
+
+      <!-- Подрежим 5А: Тянуть билет -->
+      <div id="examTicketView">
+        <div class="exam-ticket-box">
+          <div class="ticket-header-bar">
+            <div>
+              <span class="term-badge" id="ticketNumberBadge">Билет № 1</span>
+              <h3 style="font-size:1.55rem; margin-top:4px;">Экзаменационный билет по общему языкознанию</h3>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div class="timer-badge" id="examTimerDisplay">20:00</div>
+              <button type="button" class="btn btn-outline btn-sm" id="toggleTimerBtn">Старт / Пауза</button>
+              <button type="button" class="btn btn-primary btn-sm" id="drawNewTicketBtn">🎲 Тянуть новый билет</button>
+            </div>
+          </div>
+
+          <div id="ticketQuestionsContainer"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:20px;">
+            <button type="button" class="btn btn-navy" id="revealTicketAnswersBtn">Показать / скрыть эталонные ответы</button>
+            <span style="font-size:0.83rem; color:var(--text-muted);">Совет: проговорите ответ вслух с указанием фамилий авторов, затем сверьтесь с эталоном.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Подрежим 5Б: Блиц-тест (20 вопросов) -->
+      <div id="examBlitzView" style="display:none;">
+        <div class="quiz-card" id="blitzActiveCard">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="term-badge" id="blitzStepBadge">Вопрос 1 из 20</span>
+            <span style="font-size:0.84rem; color:var(--text-muted);" id="blitzTopicLabel">Теория языка</span>
+          </div>
+          <div class="progress-wrap" style="margin-bottom:18px;">
+            <div class="progress-fill" id="blitzProgressBar" style="width: 5%;"></div>
+          </div>
+          <h3 id="blitzQuestionText" style="font-size:1.5rem; margin-bottom:16px;">Вопрос...</h3>
+          <div class="options-list" id="blitzOptionsList"></div>
+          <div class="feedback-box" id="blitzFeedbackBox"></div>
+          <div style="margin-top:18px; display:flex; justify-content:flex-end;">
+            <button type="button" class="btn btn-primary" id="blitzNextBtn" style="display:none;">Далее →</button>
+          </div>
+        </div>
+
+        <div class="quiz-card" id="blitzResultCard" style="display:none; text-align:center;">
+          <div class="grade-circle">
+            <strong id="blitzFinalGrade">5</strong>
+            <span>Оценка</span>
+          </div>
+          <h3 style="font-size:1.8rem; margin-bottom:8px;" id="blitzVerdictTitle">Отличный результат!</h3>
+          <p style="color:var(--text-secondary); margin-bottom:20px;" id="blitzScoreSummary">Вы ответили правильно на 19 из 20 вопросов.</p>
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:24px;">
+            <button type="button" class="btn btn-primary" id="restartBlitzBtn">Пройти новый тест (20 вопросов)</button>
+            <button type="button" class="btn btn-outline" id="retryMistakesBtn" style="display:none;">Повторить только ошибки</button>
+          </div>
+          <div id="blitzMistakesReview" style="text-align:left;"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Lingua Universalis • Интерактивный академический тренажёр по курсу общего языкознания (МГЛУ) • Составлено по трудам Ю. С. Маслова, А. А. Реформатского, В. И. Кодухова, Б. Н. Головина, Н. Н. Германовой и В. А. Пищальниковой.
+  </footer>
+
+  <!-- ========================================================================
+       БАЗА ДАННЫХ И ЛОГИКА ПРИЛОЖЕНИЯ (ЧИСТЫЙ JS)
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       1. БАЗА ТЕРМИНОВ И БИЛЕТОВ (СТРОГИЕ ДЕФИНИЦИИ + ПРОСТЫМИ СЛОВАМИ)
+       ======================================================================== */
+    const TERMS_DATA = [
+      {
+        id: 't1',
+        category: 'Общая теория языка',
+        term: 'Языкознание (Лингвистика)',
+        definition: '«Языковедение (языкознание, лингвистика) — наука, изучающая языки (в принципе все существующие, когда-либо существовавшие и могущие возникнуть в будущем), а тем самым и человеческий язык вообще».',
+        author: 'Маслов Юрий Сергеевич. «Введение в языкознание», 1987, с. 3',
+        simple: 'Наука о том, как устроен любой человеческий язык, как он работает в обществе и как менялся от древности до наших дней.',
+        mnemonic: 'Делится на общее (законы всех языков мира) и частное (изучает конкретный язык, например русистику или германистику).'
+      },
+      {
+        id: 't2',
+        category: 'Общая теория языка',
+        term: 'Определение языка (три классических подхода)',
+        definition: '1) «Язык — это исторически возникший и развивающийся сложный знаковый механизм общения» (Б. Н. Головин). 2) «Язык — это система произвольных знаков, выражающих понятия» (Ф. де Соссюр). 3) «Язык — важнейшее средство человеческого общения, орудие формирования и выражения мысли; система знаков и правил оперирования этими знаками» (Ю. С. Маслов).',
+        author: 'Головин Борис Николаевич (с. 12); Фердинанд де Соссюр (1916); Маслов Юрий Сергеевич (с. 9)',
+        simple: 'Огромный конструктор LEGO: у нас есть коробка с кубиками (звуки и слова) и книжка-инструкция, как их скреплять (грамматика).',
+        mnemonic: 'Главные три слова в любой дефиниции языка: «исторически сложившаяся + знаковая система + средство общения и мышления».'
+      },
+      {
+        id: 't3',
+        category: 'Общая теория языка',
+        term: 'Первая и вторая сигнальные системы',
+        definition: 'Согласно учению русского физиолога И. П. Павлова, общение животных ограничено «первой сигнальной системой» (безусловными и условными рефлексами на непосредственный физический стимул), тогда как человек обладает «второй сигнальной системой» — словесным языком, позволяющим мыслить абстрактно и отвлечённо от наличной ситуации.',
+        author: 'Павлов Иван Петрович; Кодухов Виталий Иванович. «Введение в языкознание», 1987, с. 23–24',
+        simple: 'Котёнок может мяукнуть только когда хочет есть прямо сейчас (первая система). Человек словами может рассказать сказку про дракона, жившего 1000 лет назад на Луне (вторая система).',
+        mnemonic: '1-я система = рефлексы на стимул «здесь и сейчас»; 2-я система = «сигнал сигналов» (слово).'
+      },
+      {
+        id: 't4',
+        category: 'Общая теория языка',
+        term: 'Язык и Речь (Дихотомия Ф. де Соссюра)',
+        definition: 'Ф. де Соссюр разделил речевую деятельность (langage) на язык (langue) — социальную, абстрактную, статичную и конечную систему знаков в сознании коллектива — и речь (parole) — индивидуальное, материальное, динамичное и линейное применение языка в конкретном акте общения.',
+        author: 'Фердинанд де Соссюр. «Курс общей лингвистики», 1916; Пищальникова В. А., Сонин А. Г., с. 83',
+        simple: 'Язык — это ноты и правила музыки в учебнике (общие для всех, лежат на полке и не звучат). Речь — это песня, которую ты поёшь вслух своим голосом.',
+        mnemonic: 'Язык = код в голове (инвариант, потенция); Речь = реализация в звуке или тексте (вариант, актуальность).'
+      },
+      {
+        id: 't5',
+        category: 'Общая теория языка',
+        term: 'Троякий аспект языковых явлений (Л. В. Щерба)',
+        definition: 'Л. В. Щерба выделил три аспекта: 1) речевая деятельность (процессы говорения и понимания); 2) языковая система (словари и грамматики, объективно заложенные в материале); 3) языковой материал (совокупность всего сказанного и написанного в определённой обстановке — тексты).',
+        author: 'Щерба Лев Владимирович. «О трояком аспекте языковых явлений и об эксперименте в языкознании», 1931',
+        simple: 'Соссюр делил на 2 части (язык и речь), а Щерба добавил 3-ю — «языковой материал» (все книги, записи и тексты, из которых учёные выводят правила).',
+        mnemonic: 'Триада Щербы: Процесс (деятельность) → Тексты (материал) → Словарь и грамматика (система).'
+      },
+      {
+        id: 't6',
+        category: 'Общая теория языка',
+        term: 'Антиномии языка (Вильгельм фон Гумбольдт)',
+        definition: 'Антиномия — противоречие между двумя взаимоисключающими качествами, закономерность каждого из которых рационально доказуема. В. фон Гумбольдт выделил антиномии: деятельности (energeia) и продукта (ergon); объективного и субъективного; коллективного и индивидуального; понимания и непонимания; языка и мышления.',
+        author: 'Вильгельм фон Гумбольдт; Пищальникова Вера Анатольевна. «Общее языкознание», с. 81–85',
+        simple: 'Две противоположные правды одновременно: язык одновременно «ничей» (принадлежит всему народу) и «мой личный» (я говорю им сам).',
+        mnemonic: 'Греч. ergon = застывший продукт (словарь); energeia = живая созидающая деятельность (речь).'
+      },
+      {
+        id: 't7',
+        category: 'Общая теория языка',
+        term: 'Функции языка (по Ю. С. Маслову)',
+        definition: 'Две базовые функции: 1) коммуникативная (орудие общения, делится на констатирующую, вопросительную, апеллятивную, экспрессивную, контактоустанавливающую/фатическую, метаязыковую и эстетическую); 2) мыслеформирующая / когнитивная (орудие формирования и существования мысли). Также выделяют номинативную и кумулятивную функции.',
+        author: 'Маслов Юрий Сергеевич. «Введение в языкознание», 1987, с. 9–12',
+        simple: 'Зачем нужен язык: 1) общаться с людьми (сообщать, спрашивать, просить, здороваться) и 2) думать и копить знания поколений.',
+        mnemonic: 'Фатическая функция (Бронислав Малиновский, Роман Якобсон) — болтовня о погоде и «Привет! Как дела?» ради поддержания контакта.'
+      },
+      {
+        id: 't8',
+        category: 'Семиотика и система',
+        term: 'Двойная артикуляция (Андре Мартине)',
+        definition: 'Уникальное свойство человеческого языка, заключающееся в двухуровневом членении речевого потока: на первом уровне — незначимые сами по себе звуковые единицы (фонемы), которые на втором уровне комбинируются в значимые единицы (морфемы и слова).',
+        author: 'Мартине Андре; Германова Наталия Николаевна. «Введение в языкознание», 2020, с. 18',
+        simple: 'Никакая другая знаковая система (ни светофор, ни язык пчёл) так не умеет: из 30 пустых кубиков-звуков человек строит миллионы осмысленных слов и фраз!',
+        mnemonic: '1-я ступень = фонемы (без смысла); 2-я ступень = морфемы и слова (со смыслом).'
+      },
+      {
+        id: 't9',
+        category: 'Семиотика и система',
+        term: 'Классификация знаков Чарльза Сандерса Пирса',
+        definition: 'В зависимости от связи между формой знака и объектом (референтом) Ч. С. Пирс выделил: 1) знаки-иконы (сходство формы и объекта: портрет, звукоподражания); 2) знаки-индексы (причинно-следственная или пространственная смежность: дым → огонь, междометия, указательные местоимения); 3) знаки-символы (условная, конвенциональная связь по договору: большинство слов языка).',
+        author: 'Пирс Чарльз Сандерс; Германова Наталия Николаевна. «Введение в языкознание», 2020, с. 14–16',
+        simple: 'Икона — похожа как фото («ку-ку»); Индекс — показывает пальцем или оставляет след (дым от костра, слово «сюда»); Символ — договорились условно (слово «стол»).',
+        mnemonic: 'Икона = сходство; Индекс = смежность/причина; Символ = общественный договор.'
+      },
+      {
+        id: 't10',
+        category: 'Семиотика и система',
+        term: 'Свойства языкового знака и асимметричный дуализм',
+        definition: 'По Ф. де Соссюру, языковой знак двусторонен (единство означающего — акустического образа и означаемого — понятия), произволен (немотивирован), линеен во времени, неизменен в синхронии и изменчив в диахронии. С. О. Карцевский сформулировал закон асимметричного дуализма: означающее стремится иметь другие значения (полисемия), а означаемое — выражаться другими формами (синонимия).',
+        author: 'Фердинанд де Соссюр (1916); Карцевский Сергей Иосифович (1929)',
+        simple: 'У знака две стороны как у монетки: звук (означающее) и мысль (означаемое). Но они не прибиты гвоздями: одно слово может набрать 5 значений (полисемия), а одну вещь можно назвать 5 словами (синонимы).',
+        mnemonic: 'Signifiant (означающее) = звуковая оболочка; Signifié (означаемое) = понятие в голове.'
+      },
+      {
+        id: 't11',
+        category: 'Семиотика и система',
+        term: 'Синтагматические и парадигматические отношения',
+        definition: 'Синтагматические отношения («в присутствии») — линейные отношения сочетаемости единиц друг с другом в потоке речи (синтагме). Парадигматические отношения («в отсутствии») — ассоциативные отношения выбора и взаимного противопоставления единиц в системе языка по сходству формы или смысла.',
+        author: 'Фердинанд де Соссюр; Пищальникова В. А., Сонин А. Г., с. 182–183; Маслов Ю. С., с. 28–29',
+        simple: 'Парадигматика — выбор одежды в шкафу (наденешь либо джинсы, либо юбку). Синтагматика — готовый наряд на тебе (шапка + куртка + джинсы в одной цепочке).',
+        mnemonic: 'Синтагматика = горизонталь речи (сочетаемость); Парадигматика = вертикаль системы (выбор из ряда).'
+      },
+      {
+        id: 't12',
+        category: 'Семиотика и система',
+        term: 'Синхрония и Диахрония',
+        definition: 'Синхрония («ось одновременности») — изучение языка в определённый фиксированный момент времени как готовой системы элементов независимо от их истории. Диахрония («ось последовательности») — историческое изучение эволюции языковых явлений во времени.',
+        author: 'Фердинанд де Соссюр; Реформатский Александр Александрович. «Введение в языковедение», § 6, с. 36–38',
+        simple: 'Синхрония — фотография города сегодня. Диахрония — фильм-хроника о том, как город строился и менялся за 500 лет.',
+        mnemonic: 'Syn- (вместе во времени) = срез; Dia- (сквозь время) = история.'
+      },
+      {
+        id: 't13',
+        category: 'Семиотика и система',
+        term: 'Языковые уровни (ярусы) и их единицы',
+        definition: 'Языковой уровень — подсистема языка, объединяющая однородные единицы: 1) фонологический уровень (единица — фонема, односторонняя «фигура»); 2) морфемный (морфема — минимальный двусторонний знак); 3) лексический (слово / лексема — номинативная единица); 4) синтаксический (предложение — коммуникативная предикативная единица).',
+        author: 'Бенвенист Эмиль; Кодухов Виталий Иванович, с. 78–79; Маслов Юрий Сергеевич, с. 27–29',
+        simple: 'Пирамидка снизу вверх: пустой кирпичик без смысла (фонема) → маленький кусочек со смыслом (морфема) → целое слово (лексема) → законченная мысль (предложение).',
+        mnemonic: 'Единицы низшего уровня всегда входят в состав единиц высшего уровня, но не наоборот!'
+      },
+      {
+        id: 't14',
+        category: 'Фонетика и фонология',
+        term: 'Фонема, аллофоны, вариации и варианты',
+        definition: 'Фонема (термин И. А. Бодуэна де Куртенэ и Н. В. Крушевского) — кратчайшая звуковая единица языка, служащая для построения и различения морфем и слов. В речи реализуется в виде аллофонов. По А. А. Реформатскому, в перцептивно слабой позиции возникают вариации (оттенки без совпадения фонем: [ä] в слове «мял»), а в сигнификативно слабой — варианты, где фонемы нейтрализуются (луг и лук → [лук]).',
+        author: 'Бодуэн де Куртенэ Иван Александрович; Реформатский Александр Александрович, § 39, с. 204–210; Маслов Ю. С., с. 54',
+        simple: 'Вариация — фонема чуть поменяла оттенок, но её не спутали с другой. Вариант — фонема на краю слова потеряла звонкость и замаскировалась под глухую (луг = лук).',
+        mnemonic: 'Дифференциальные признаки (ДП) различают слова (звонкость /д/ vs /т/); Интегральные — не различают.'
+      },
+      {
+        id: 't15',
+        category: 'Фонетика и фонология',
+        term: 'Фонологические оппозиции Н. С. Трубецкого',
+        definition: 'Звуковые противопоставления, способные дифференцировать значения двух слов языка. По характеру отношений делятся на: 1) привативные (у одного члена признак есть, у другого нет: /б/ — /п/); 2) градуальные (разная степень одного признака: /а/ — /о/ — /у/); 3) эквиполентные (логически равноправные: /б/ — /д/ — /г/). По стабильности: постоянные и нейтрализуемые.',
+        author: 'Трубецкой Николай Сергеевич. «Основы фонологии», 1939; Маслов Ю. С., с. 55–57',
+        simple: 'Привативная = «вкл/выкл» (есть голос / нет голоса); Градуальная = «лесенка» (шире/уже рот); Эквиполентная = «равные братья» (губной, зубной, задний).',
+        mnemonic: 'Также делятся на пропорциональные (б:п = д:т = г:к) и изолированные (л:р — уникальная пара).'
+      },
+      {
+        id: 't16',
+        category: 'Фонетика и фонология',
+        term: 'Дистрибутивный анализ и модели дистрибуции',
+        definition: 'Метод американского дескриптивизма (Л. Блумфилд, З. Харрис), классифицирующий единицы по их дистрибуции (совокупности окружений) без опоры на смысл. 3 модели: 1) контрастная (одно окружение, разный смысл: ток — сок → разные фонемы); 2) дополнительная (никогда не встречаются в одной позиции: [и] после мягких, [ы] после твёрдых → аллофоны одной фонемы); 3) свободное варьирование (одно окружение, смысл не меняется: землёй / землёю).',
+        author: 'Блумфилд Леонард; Харрис Зеллиг; Пищальникова В. А., Сонин А. Г., с. 68–70',
+        simple: 'Контрастная = два разных артиста на одной сцене; Дополнительная = Бэтмен и Брюс Уэйн (никогда не появляются вместе, значит это один человек); Свободная = один артист в двух одинаковых костюмах.',
+        mnemonic: 'Этапы метода: Сегментация (делим поток) → Идентификация → Субституция (подстановка).'
+      },
+      {
+        id: 't17',
+        category: 'Фонетика и фонология',
+        term: 'Комбинаторные фонетические процессы',
+        definition: 'Изменения звуков, вызванные взаимодействием артикуляций соседних звуков в потоке речи: ассимиляция (уподобление: сбить → [зб’ит’], лодка → [лотка]; дистактная ассимиляция гласных — сингармонизм), диссимиляция (расподобление: коридор → колидор), аккомодация (приспособление гласного и согласного: мял), диэреза (выпадение: солнце → [сонцэ]), эпентеза (вставка: радиво), гаплология (выпадение слога: минералогия).',
+        author: 'Реформатский Александр Александрович. «Введение в языковедение», § 35–38; Кодухов В. И., с. 125–127',
+        simple: 'Когда звуки стоят в очереди рядом, они то подстраиваются под соседа (ассимиляция), то отталкиваются, чтобы не повторяться (диссимиляция), то проглатывают лишний звук (диэреза).',
+        mnemonic: 'Регрессивная ассимиляция (идёт назад: лоДКа → [лоТКа]) господствует в русском; прогрессивная (вперёд: англ. books [s]) — в английском.'
+      },
+      {
+        id: 't18',
+        category: 'Фонетика и фонология',
+        term: 'Позиционные фонетические процессы (Редукция, протеза)',
+        definition: 'Изменения звуков, обусловленные позицией в слове относительно ударения или границ слова: 1) редукция гласных в безударных слогах — количественная (ослабление без смены тембра: [у] в бурав) и качественная (изменение тембра: [о] → [ʌ] → [ъ] в словах во́ды — вода́ — водово́з); 2) оглушение звонких согласных на конце слова (дуб → [дуп]); 3) протеза (приставление опорного звука в начало слова: восемь при лат. octo).',
+        author: 'Реформатский Александр Александрович. «Введение в языковедение», § 34; Кодухов В. И., с. 127–128',
+        simple: 'Далеко от ударения гласный звук «устаёт и бледнеет» (редукция), а на краю слова звонкий согласный «выключает голос» (оглушение).',
+        mnemonic: 'Протеза = вставка в НАЧАЛЕ слова (восемь); Эпентеза = вставка в СЕРЕДИНЕ слова (радиво).'
+      },
+      {
+        id: 't19',
+        category: 'Лексикология и семантика',
+        term: 'Семантический треугольник (Огдена — Ричардса)',
+        definition: 'Схема структуры лексического значения, связывающая три элемента: 1) материальную звуковую/графическую оболочку слова (знак); 2) сигнификат / десигнат (понятие об объекте в сознании человека — ядро значения); 3) денотат / референт (реальный предмет или класс предметов окружающего мира).',
+        author: 'Фреге Готлоб; Огден Чарльз, Ричардс Айвор («Значение значения», 1923); Маслов Ю. С., с. 91',
+        simple: 'Три угла: слово «кот» (звук) ↔ картинка и знание о котах в голове (сигнификат) ↔ живой пушистый кот Барсик на диване (денотат).',
+        mnemonic: 'У слова «единорог» нет денотата в реальном мире, но есть сигнификат в сознании!'
+      },
+      {
+        id: 't20',
+        category: 'Лексикология и семантика',
+        term: 'Полисемия и виды переноса наименований',
+        definition: 'Полисемия — наличие у одного слова нескольких устойчивых взаимосвязанных значений (лексико-семантических вариантов по А. И. Смирницкому), объединённых общей семой. Виды переноса: 1) метафора — перенос по сходству формы, цвета, функции (нос корабля, золотые руки); 2) метонимия — перенос по смежности (выпить чашку, читать Пушкина, музей фарфора); 3) синекдоха — количественный перенос части вместо целого или наоборот («Эй, борода!», «Начальство пришло»).',
+        author: 'Смирницкий Александр Иванович; Реформатский Александр Александрович, § 13, с. 83–90; Маслов Ю. С., с. 94–98',
+        simple: 'Метафора — «похожи» (ножка стула); Метонимия — «рядом / связаны» (съел целую тарелку); Синекдоха — «кусочек вместо целого» (полк в сто штыков).',
+        mnemonic: 'В отличие от омонимии, при полисемии все значения одного слова связаны общим смысловым стержнем.'
+      },
+      {
+        id: 't21',
+        category: 'Лексикология и семантика',
+        term: 'Омонимия и её типы (омофоны, омографы, омоформы)',
+        definition: 'Омонимия — звуковое или графическое совпадение разных слов, не имеющих общих семантических элементов. Типы: 1) полные лексические (ключ родник и ключ от замка); 2) неполные лексические (завод предприятие и завод у часов); 3) омоформы — совпадение в отдельных грамматических формах (три числительное и три глагол); 4) омофоны — одинаково звучат, по-разному пишутся (пруд — прут); 5) омографы — одинаково пишутся, разное ударение (за́мок — замо́к).',
+        author: 'Реформатский Александр Александрович, § 14, с. 92–95; Маслов Ю. С., с. 101–104',
+        simple: 'ОмоФОНЫ = одинаковый звук (phonē); ОмоГРАФЫ = одинаковые буквы (graphō); ОмоФОРМЫ = совпала одна форма разных частей речи.',
+        mnemonic: 'Пути появления омонимов: 1) распад полисемии (свет — сияние и свет — мир); 2) случайное совпадение со словом из другого языка (брак).'
+      },
+      {
+        id: 't22',
+        category: 'Лексикология и семантика',
+        term: 'Синонимы, антонимы и энантиосемия',
+        definition: 'Синонимы — слова одной части речи с близким или тождественным значением (абсолютные дублеты: языкознание — лингвистика; понятийные: мороз — стужа; стилевые: глаза — очи). Стержневое слово ряда — доминанта. Антонимы — слова с противоположным значением: контрарные / градуальные (белый — [серый] — чёрный), контрадикторные / комплементарные (живой — мёртвый), векторные (входить — выходить). Энантиосемия — антонимия значений внутри одного слова (одолжить — дать и взять в долг).',
+        author: 'Кодухов Виталий Иванович, с. 181–183; Будагов Рубен Александрович; Маслов Ю. С., с. 97–98',
+        simple: 'Контрарные антонимы имеют серединку (холодный ↔ тёплый ↔ горячий), а контрадикторные — только «да или нет» (истина ↔ ложь).',
+        mnemonic: 'Энантиосемия = слово-перевёртыш внутри самого себя («прослушать лекцию» = выслушать или пропустить мимо ушей).'
+      },
+      {
+        id: 't23',
+        category: 'Лексикология и семантика',
+        term: 'Классификация фразеологизмов В. В. Виноградова',
+        definition: 'По степени семантической слитности (идиоматичности) В. В. Виноградов (развив идеи Шарля Балли) выделил: 1) фразеологические сращения / идиомы (смысл абсолютно не выводится из слов: бить баклуши, попасть впросак); 2) фразеологические единства (целостный смысл образно мотивирован метафорой: закинуть удочку, белая ворона); 3) фразеологические сочетания (свободное слово + фразеологически связанное: закадычный друг, карие глаза). Н. М. Шанский добавил 4) фразеологические выражения (пословицы и афоризмы из свободных слов).',
+        author: 'Виноградов Виктор Владимирович; Балли Шарль; Шанский Николай Максимович; Маслов Ю. С., с. 117–119',
+        simple: 'Сращения — вообще непонятно без словаря (бить баклуши); Единства — понятная картинка-метафора (плыть по течению); Сочетания — одно слово приклеено только к другому (карие глаза).',
+        mnemonic: 'Порядок убывания спаянности: Сращения → Единства → Сочетания → Выражения.'
+      },
+      {
+        id: 't24',
+        category: 'Грамматика и типология',
+        term: 'Грамматическое значение, форма и категория',
+        definition: 'Грамматическое значение (ГЗ) — абстрактное обобщённое значение класса слов, имеющее регулярное формальное выражение (падеж, время, число). Грамматическая форма (ГФ) — материальное выражение ГЗ (словоформа стол-а). Грамматическая категория (ГК) — система противопоставленных друг другу однородных ГЗ (бывают словоизменительные — падеж, время, и классифицирующие — род существительных в русском языке).',
+        author: 'Маслов Юрий Сергеевич. «Введение в языкознание», 1987, с. 127–131; Кодухов В. И., с. 174–176',
+        simple: 'Категория — это полка «Число» в шкафу. Значение — идея «много предметов». Форма — конкретное слово «столы» с окончанием -ы.',
+        mnemonic: 'Словоизменительная ГК меняется у одного слова (стол — стола); классифицирующая — приклеена навсегда (стол — всегда муж. род).'
+      },
+      {
+        id: 't25',
+        category: 'Грамматика и типология',
+        term: 'Синтетизм и аналитизм. Фузия и агглютинация',
+        definition: 'Синтетизм — выражение лексического и грамматического значений внутри одного слова (русский, латынь, турецкий). Аналитизм — выражение грамматических значений вне слова с помощью служебных слов, порядка слов и интонации (английский, французский, китайский). В синтетических языках различают агглютинацию (приклейка однозначных стандартных аффиксов к неизменяемому корню без слияния: турецк. ev-ler-im-de) и фузию (тесное сплавление многозначных окончаний с корнем и чередования: русск. рук-ой).',
+        author: 'Реформатский Александр Александрович, § 56, с. 167–168; Маслов Ю. С., с. 232–235; Сепир Эдвард; Бопп Франц',
+        simple: 'Агглютинация — поезд с чёткими вагончиками (1 суффикс = 1 смысл). Фузия — сплав металлов, где одно окончание -ю в слове «читаю» несёт сразу 5 смыслов.',
+        mnemonic: 'Термин «фузия» ввёл Эдвард Сепир; термин «агглютинация» — Франц Бопп.'
+      },
+      {
+        id: 't26',
+        category: 'Грамматика и типология',
+        term: 'Актуальное членение предложения (Тема и Рема)',
+        definition: 'Разработанное Вилемом Матезиусом (Пражский кружок) коммуникативное членение высказывания на Тему («данное», исходную точку сообщения, уже известную из контекста) и Рему («новое», смысловой и коммуникативный центр высказывания). При объективном порядке слов Тема предшествует Реме; при субъективном (экспрессивном) Рема выносится вперёд.',
+        author: 'Матезиус Вилем; Маслов Юрий Сергеевич. «Введение в языкознание», 1987, § 210–213, с. 181–185',
+        simple: 'Тема — это «крючок» (что слушатель уже знает). Рема — это «подарок» (новая новость, ради которой мы говорим). Без Ремы предложение бессмысленно!',
+        mnemonic: 'Средства выражения в русском: порядок слов и фразовое ударение (падает на центр Ремы).'
+      },
+      {
+        id: 't27',
+        category: 'Грамматика и типология',
+        term: 'Текст и дискурс. Критерии текстуальности',
+        definition: 'Текст (по И. Р. Гальперину) — завершённое, объективированное произведение речетворческого процесса, обладающее формальной связностью (когезией) и смысловой цельностью (когерентностью). Дискурс (по Н. Д. Арутюновой) — связный текст в совокупности с экстралингвистическими факторами; текст, взятый в событийном аспекте; живой процесс коммуникации в ситуации.',
+        author: 'Гальперин Илья Романович (1981); Арутюнова Нина Давидовна (БРЭ); Богранд Роберт, Дресслер Вольфганг',
+        simple: 'Текст — это книга на полке (результат, статика). Дискурс — это живой разговор в комнате с учётом обстановки, целей и характеров собеседников (процесс).',
+        mnemonic: 'Когезия = скрепки на поверхности текста (союзы, местоимения); Когерентность = внутренний логический смысл.'
+      },
+      {
+        id: 't28',
+        category: 'Социолингвистика и культура',
+        term: 'Билингвизм и диглоссия',
+        definition: 'Билингвизм — владение и попеременное пользование двумя языками индивидом или коллективом (бывает координативным и субординативным, контактным и неконтактным, активным и пассивным). Диглоссия (термин Чарльза Фергюсона, 1959) — вид несбалансированной языковой ситуации, когда два языка или две формы одного языка строго распределены в обществе между «высокими» сферами (религия, наука, суд) и «низкими» (быт, семья).',
+        author: 'Фергюсон Чарльз (1959); Германова Наталия Николаевна. «Введение в языкознание», 2020, с. 125–130',
+        simple: 'Билингвизм — качество человека (знает два языка). Диглоссия — закон всего общества: в храме и университете говорим на торжественном «высоком» языке, а дома на кухне — на простом диалекте.',
+        mnemonic: 'Классический пример диглоссии: литературный арабский (H) и местные арабские диалекты (L).'
+      },
+      {
+        id: 't29',
+        category: 'Социолингвистика и культура',
+        term: 'Субстрат, суперстрат и адстрат',
+        definition: 'Субстрат — следы языка побеждённого коренного населения в языке народа-победителя (кельтские топонимы в Англии, галльский двадцатеричный счёт во французском). Суперстрат — следы языка пришлых завоевателей, растворившихся в языке побеждённого народа (франкское влияние во французском, норманнское в английском). Адстрат — нейтральное взаимовлияние равноправных соседних языков без ассимиляции (скандинавские слова в английском).',
+        author: 'Германова Наталия Николаевна. «Введение в языкознание», 2020, с. 115–118',
+        simple: 'Бутерброд контактов: СУБстрат = снизу (местные проиграли, но оставили акцент); СУПЕРстрат = сверху (завоеватели пришли и перешли на местный язык); АДстрат = рядом (дружные соседи).',
+        mnemonic: 'На базе адстрата и субстрата при долгом соседстве складываются языковые союзы (Н. С. Трубецкой).'
+      },
+      {
+        id: 't30',
+        category: 'Социолингвистика и культура',
+        term: 'Пиджины и креольские языки',
+        definition: 'Пиджин — вспомогательный язык-посредник (обычно торговый), возникший при контакте социально неравноправных языков, с максимально упрощённой аналитической грамматикой и словарём 400–800 слов (на базе языка-лексификатора); ни для кого не является родным (руссенорск, кяхтинский пиджин). Креольский язык — пиджин, прошедший нативизацию (ставший родным для нового поколения) и расширивший функции (ток-писин, гаитянский).',
+        author: 'Германова Наталия Николаевна. «Введение в языкознание», 2020, с. 120–124',
+        simple: 'Пиджин — «язык на коленке» для рынка («твоя моя понимай»). Когда у торговцев родились дети и выросли на этом языке — он стал полноценным родным креольским языком.',
+        mnemonic: 'Лингва франка — средневековый средиземноморский торговый пиджин и общий термин для любого языка-посредника.'
+      },
+      {
+        id: 't31',
+        category: 'Социолингвистика и культура',
+        term: 'Языковая и концептуальная картины мира. Гипотеза Сепира — Уорфа',
+        definition: 'Концептуальная картина мира (ККМ) — вся совокупность знаний и представлений человека о мире, полученных через органы чувств и мышление. Языковая картина мира (ЯКМ) — исторически сложившаяся и отражённая в единицах конкретного языка совокупность представлений о мире (уже и консервативнее ККМ). Гипотеза лингвистической относительности (Э. Сепир и Б. Уорф) утверждает, что структура родного языка влияет на мышление и восприятие мира.',
+        author: 'В. фон Гумбольдт; Сепир Эдвард, Уорф Бенджамин Ли; Тер-Минасова С. Г., с. 38–42; Германова Н. Н., с. 21–27',
+        simple: 'ККМ — мы знаем, что Земля крутится вокруг Солнца. ЯКМ — язык хранит старину, и мы всё равно говорим «солнце село за горизонт».',
+        mnemonic: 'Пример ЯКМ: в русском два базовых цвета (синий и голубой), в английском — один (blue).'
+      },
+      {
+        id: 't32',
+        category: 'Компаративистика и письмо',
+        term: 'Языковая семья и языковой союз',
+        definition: 'Языковая семья — совокупность генетически родственных языков, происходящих из единого праязыка, в которых действуют регулярные фонетические законы. Языковой союз (термин Н. С. Трубецкого) — ареально-историческая общность неродственных или отдалённых языков, приобретших общие структурные черты (в грамматике и синтаксисе) в результате длительного соседства (Балканский, Поволжский, Гималайский союзы).',
+        author: 'Трубецкой Николай Сергеевич (1923); Реформатский А. А., § 78; Германова Н. Н., с. 118',
+        simple: 'Языковая семья — кровные братья от одной мамы-праязыка. Языковой союз — соседи по коммуналке из разных семей, которые за 500 лет переняли друг у друга привычки.',
+        mnemonic: 'В языковой семье есть регулярные звуковые соответствия; в языковом союзе их нет!'
+      },
+      {
+        id: 't33',
+        category: 'Компаративистика и письмо',
+        term: 'Этапы развития письма и принципы орфографии',
+        definition: 'Письмо прошло этапы: 1) предписьмо (предметная сигнализация: скифское послание, кипу инков, вампум ирокезов); 2) пиктография (рисуночное письмо); 3) идеография / логография («письмо понятиями», иероглифы); 4) фонография: слоговое (клинопись, деванагари, японская кана), консонантное (финикийское, арабское — только согласные) и вокально-звуковое (древние греки впервые ввели буквы для гласных). Ведущий принцип русской орфографии — морфологический (фонематический).',
+        author: 'Реформатский Александр Александрович, § 65–71; Головин Борис Николаевич, с. 231–246',
+        simple: 'Картинки (пиктография) → Значки понятий (идеография) → Слоги → Только согласные (финикийцы) → Алфавит с гласными (древние греки).',
+        mnemonic: '4 принципа русской орфографии: морфологический (дуб — дубы), фонетический (бесшумный), традиционный (жи-ши), дифференцирующий (ожог — ожёг).'
+      }
+    ];
+
+    /* ========================================================================
+       2. БАЗА УЧЁНЫХ, ШКОЛ И ТРУДОВ (ДЛЯ СОПОСТАВЛЕНИЯ И КВИЗА)
+       ======================================================================== */
+    const SCHOLARS_DATA = [
+      {
+        id: 's1',
+        name: 'Фердинанд де Соссюр',
+        pairText: 'Женевская школа • «Курс общей лингвистики» (1916); дихотомии язык/речь, синхрония/диахрония, синтагматика/парадигматика',
+        school: 'Женевская школа структурализма',
+        work: '«Курс общей лингвистики» (1916)',
+        fact: 'Швейцарский лингвист, основоположник европейского структурализма и семиологии. Определил язык как систему произвольных двусторонних знаков (означающее + означаемое).'
+      },
+      {
+        id: 's2',
+        name: 'Вильгельм фон Гумбольдт',
+        pairText: 'Философия языка • Учение о языке как «деятельности» (energeia), «образующем органе мысли», антиномиях и «духе народа»',
+        school: 'Немецкая классическая философия языка',
+        work: '«О различии строения человеческих языков...» (1836)',
+        fact: 'Немецкий мыслитель и лингвист, предтеча учения о языковой картине мира (неогумбольдтианства) и морфологической типологии (выделил инкорпорирующий тип).'
+      },
+      {
+        id: 's3',
+        name: 'Иван Александрович Бодуэн де Куртенэ',
+        pairText: 'Казанская лингвистическая школа • Основоположник теории фонемы и морфемы; разграничение статики и динамики языка',
+        school: 'Казанская (и Петербургская) лингвистическая школа',
+        work: '«Опыт теории фонетических альтернаций» (1895)',
+        fact: 'Выдающийся русско-польский лингвист. Совместно с Н. В. Крушевским создал учение о фонеме и ввёл термин «морфема», призвав изучать живую речь и диалекты.'
+      },
+      {
+        id: 's4',
+        name: 'Николай Сергеевич Трубецкой',
+        pairText: 'Пражский лингвистический кружок • «Основы фонологии»; классификация фонологических оппозиций и понятие «языкового союза»',
+        school: 'Пражский лингвистический кружок (функционализм)',
+        work: '«Основы фонологии» (1939)',
+        fact: 'Разработал классификацию фонологических оппозиций (привативные, градуальные, эквиполентные) и впервые обосновал понятие языкового союза (1923).'
+      },
+      {
+        id: 's5',
+        name: 'Лев Владимирович Щерба',
+        pairText: 'Ленинградская (Петербургская) школа • «О трояком аспекте языковых явлений»; научная типология словарей',
+        school: 'Ленинградская (Петербургская) лингвистическая школа',
+        work: '«О трояком аспекте языковых явлений и об эксперименте в языкознании» (1931)',
+        fact: 'Разделил речевую деятельность, языковую систему и языковой материал; создал учение о частях речи и фразу «Глокая куздра...».'
+      },
+      {
+        id: 's6',
+        name: 'Роман Осипович Якобсон',
+        pairText: 'Пражский кружок и Гарвард • Модель 6 функций речевой коммуникации, бинарная теория дифференциальных признаков фонем',
+        school: 'Пражский лингвистический кружок / Структурная лингвистика',
+        work: '«Лингвистика и поэтика» (1960)',
+        fact: 'Выделил 6 компонентов и 6 функций коммуникативного акта (референтивную, эмотивную, конативную, фатическую, метаязыковую, поэтическую).'
+      },
+      {
+        id: 's7',
+        name: 'Филипп Фёдорович Фортунатов',
+        pairText: 'Московская лингвистическая школа • Учение о форме слова (основа + аффикс), нулевом аффиксе и словосочетании',
+        school: 'Московская (фортунатовская) лингвистическая школа',
+        work: '«Сравнительное языковедение» (курс лекций)',
+        fact: 'Глава Московской формально-грамматической школы; предложил классификацию частей речи по признаку словоизменения.'
+      },
+      {
+        id: 's8',
+        name: 'Виктор Владимирович Виноградов',
+        pairText: 'Отечественная русистика • Классификация фразеологизмов (сращения, единства, сочетания) и типов лексических значений',
+        school: 'Отечественная лексикологическая и грамматическая школа',
+        work: '«Русский язык (Грамматическое учение о слове)» (1947)',
+        fact: 'Переработал классификацию Шарля Балли по степени идиоматичности фразеологизмов и исследовал закономерности становления литературных языков.'
+      },
+      {
+        id: 's9',
+        name: 'Александр Афанасьевич Потебня',
+        pairText: 'Харьковская школа (психологизм) • Учение о «внутренней форме слова» как ближайшем этимологическом значении',
+        school: 'Психологическое направление в языкознании',
+        work: '«Мысль и язык» (1862)',
+        fact: 'Развивал идеи В. фон Гумбольдта о связи языка и мышления, доказав роль внутренней формы (мотивировки) слова в развитии значений.'
+      },
+      {
+        id: 's10',
+        name: 'Леонард Блумфилд',
+        pairText: 'Американский дескриптивизм • «Язык» (1933); дистрибутивный анализ (сегментация и субституция) без опоры на семантику',
+        school: 'Американская дескриптивная лингвистика',
+        work: '«Язык» (Language, 1933)',
+        fact: 'Основоположник дескриптивизма, разработавший формальные процедуры анализа бесписьменных языков по их дистрибуции.'
+      },
+      {
+        id: 's11',
+        name: 'Эдуард Сепир и Бенджамин Ли Уорф',
+        pairText: 'Этнолингвистика США • Гипотеза лингвистической относительности (структура языка определяет мышление и восприятие мира)',
+        school: 'Американская этнолингвистика',
+        work: '«Язык» (Э. Сепир, 1921); работы по языку индейцев хопи (Б. Уорф)',
+        fact: 'Э. Сепир также создал многомерную типологическую классификацию языков и ввёл термин «фузия».'
+      },
+      {
+        id: 's12',
+        name: 'Луи Ельмслев',
+        pairText: 'Копенгагенский структурализм (Глоссематика) • «Пролегомены к теории языка»; учение о плане выражения, плане содержания и фигурах',
+        school: 'Копенгагенский лингвистический кружок (Глоссематика)',
+        work: '«Пролегомены к теории языка» (1943)',
+        fact: 'Датский лингвист, назвавший фонемы «фигурами плана выражения», из горстки которых строится легион двусторонних знаков.'
+      },
+      {
+        id: 's13',
+        name: 'Вилем Матезиус',
+        pairText: 'Пражский лингвистический кружок • Основатель теории актуального членения предложения (Тема / «данное» и Рема / «новое»)',
+        school: 'Пражский лингвистический кружок',
+        work: '«О так называемом актуальном членении предложения» (1939)',
+        fact: 'Чешский лингвист, основатель и президент Пражского лингвистического кружка (1926).'
+      },
+      {
+        id: 's14',
+        name: 'Ноам Хомский',
+        pairText: 'Генеративная (порождающая) лингвистика • «Синтаксические структуры» (1957); дихотомия языковой компетенции (competence) и исполнения (performance)',
+        school: 'Генеративизм (трансформационно-порождающая грамматика)',
+        work: '«Синтаксические структуры» (1957)',
+        fact: 'Выдвинул гипотезу о врождённой универсальной грамматике человека и разграничил глубинную и поверхностную структуры предложения.'
+      },
+      {
+        id: 's15',
+        name: 'Александр Христофорович Востоков',
+        pairText: 'Отечественная компаративистика • «Рассуждение о славянском языке» (1820); разгадал «тайну юсов» (носовых гласных) по польскому языку',
+        school: 'Сравнительно-историческое языкознание (славистика)',
+        work: '«Рассуждение о славянском языке» (1820)',
+        fact: 'Доказал необходимость сопоставлять данные мёртвых письменных памятников с живыми славянскими языками и диалектами.'
+      }
+    ];
+
+    /* ========================================================================
+       3. БАЗА ЯЗЫКОВЫХ СЕМЕЙ И ТРЕНАЖЁР СЕМЕЙ (ВКЛЮЧАЯ ЛОВУШКИ)
+       ======================================================================== */
+    const FAMILIES_TREE = [
+      {
+        id: 'f_ie',
+        name: '1. Индоевропейская семья (12 ветвей)',
+        area: 'Европа, Южная и Передняя Азия, Северная и Южная Америка, Австралия, ЮАР (ок. 3 млрд чел.)',
+        branches: [
+          { title: 'Славянская ветвь', langs: 'Восточная: русский, украинский, белорусский. Западная: польский, чешский, словацкий, лужицкий; мёртв. полабский. Южная: болгарский, македонский, сербский, хорватский, словенский; мёртв. старославянский.' },
+          { title: 'Германская ветвь', langs: 'Северная (скандинавская): шведский, датский, норвежский (букмол и нюнорск), исландский, фарерский. Западная: английский, немецкий, нидерландский, африкаанс, люксембургский, фризский, идиш. Восточная (мёртв.): готский, вандальский, бургундский.' },
+          { title: 'Романская (италийская) ветвь', langs: 'Иберо-романская: испанский, португальский, галисийский, каталанский. Галло-романская: французский, окситанский (провансальский). Итало-романская: итальянский, сардинский. Ретороманская: романшский (Швейцария). Балкано-романская: румынский, молдавский, аромунский. Мёртв.: латинский, вульгарная латынь, оскский, умбрский.' },
+          { title: 'Индоиранская (арийская) ветвь', langs: 'Индийская (индоарийская) группа: хинди, урду, бенгали, панджаби, маратхи, непали, сингальский, цыганский; мёртв. ведийский, санскрит, пали, пракриты. Иранская группа: фарси (персидский), дари, таджикский, курдский, пушту, осетинский, белуджский, талышский; мёртв. древнеперсидский, авестийский, пехлеви, скифский, согдийский.' },
+          { title: 'Балтийская ветвь', langs: 'Литовский, латышский; мёртвые: древнепрусский, ятвяжский, куршский.' },
+          { title: 'Кельтская ветвь', langs: 'Гойдельская: ирландский, шотландский (гэльский), мэнский. Бриттская: валлийский (Уэльс), бретонский (Бретань во Франции), корнский. Мёртв.: галльский.' },
+          { title: 'Греческая, Албанская и Армянская ветви', langs: 'Греческая: новогреческий (мёртв. древнегреческий). Албанская: албанский (изолят внутри ИЕ). Армянская: армянский (изолят внутри ИЕ).' },
+          { title: 'Вымершие ветви (Анатолийская и Тохарская)', langs: 'Хетто-лувийская (анатолийская): хеттский, лувийский, лидийский, ликийский (Малая Азия). Тохарская: тохарский А и тохарский Б (Западный Китай).' }
+        ],
+        trap: 'Главные ловушки экзамена: 1) Осетинский и таджикский — НЕ тюркские, а индоевропейские (иранская ветвь); 2) Румынский и молдавский — НЕ славянские, а романские; 3) Бретонский (во Франции) — НЕ романский, а кельтский; 4) Литовский и латышский — балтийские (НЕ славянские и НЕ финно-угорские!).'
+      },
+      {
+        id: 'f_ural',
+        name: '2. Уральская семья (2 ветви)',
+        area: 'Северо-Восточная и Центральная Европа, Поволжье, Предуралье, Западная Сибирь (ок. 25 млн чел.)',
+        branches: [
+          { title: 'Финно-угорская ветвь (4 подгруппы)', langs: 'Угорская: венгерский, хантыйский (остяцкий), мансийский (вогульский). Прибалтийско-финская: финский, эстонский, карельский, вепсский, ижорский, водский, ливский + саамский. Пермская: коми-зырянский, коми-пермяцкий, удмуртский. Волжская: марийский, мордовские (эрзянский и мокшанский).' },
+          { title: 'Самодийская (самоедская) ветвь', langs: 'Ненецкий, энецкий, нганасанский, селькупский (Север Сибири).' }
+        ],
+        trap: 'Ловушка № 1: Финский, эстонский и венгерский находятся в Европе, но они НЕ индоевропейские! Они относятся к финно-угорской ветви уральской семьи (агглютинативные, без рода).'
+      },
+      {
+        id: 'f_altai',
+        name: '3. Алтайская семья / макросемья (3 ветви)',
+        area: 'От Балкан и Поволжья через Центральную Азию до Якутии и Дальнего Востока',
+        branches: [
+          { title: 'Тюркская ветвь', langs: 'Турецкий, азербайджанский, туркменский, гагаузский, крымско-татарский, карачаево-балкарский, кумыкский, ногайский, татарский, башкирский, чувашский (булгарская группа), казахский, киргизский, узбекский, каракалпакский, уйгурский, алтайский, хакасский, тувинский, якутский (саха); мёртв. орхоно-енисейский, половецкий, хазарский.' },
+          { title: 'Монгольская ветвь', langs: 'Монгольский (халха), бурятский, калмыцкий (в Европе!).' },
+          { title: 'Тунгусо-маньчжурская ветвь', langs: 'Эвенкийский, эвенский, нанайский, удэгейский, маньчжурский.' }
+        ],
+        trap: 'Калмыцкий язык распространён в европейской части России (Калмыкия), но генетически относится к монгольской ветви алтайской семьи. Японский и корейский чаще считают изолятами (родство с алтайскими спорно).'
+      },
+      {
+        id: 'f_cauc',
+        name: '4. Кавказские языки (3 самостоятельные семьи / союз)',
+        area: 'Северный Кавказ и Закавказье',
+        branches: [
+          { title: 'Абхазско-адыгская (Западнокавказская) семья', langs: 'Абхазская подгруппа: абхазский, абазинский. Черкесская подгруппа: адыгейский, кабардино-черкесский, мёртв. убыхский.' },
+          { title: 'Нахско-дагестанская (Восточнокавказская) семья', langs: 'Нахская подгруппа: чеченский, ингушский, бацбийский. Дагестанская подгруппа: аварский, даргинский, лезгинский, лакский, табасаранский, рутульский, агульский, цахурский и др.' },
+          { title: 'Картвельская (Южнокавказская) семья', langs: 'Грузинский, мегрельский, лазский, сванский.' }
+        ],
+        trap: 'Ловушка: На Кавказе также говорят на индоевропейских языках (армянский, осетинский) и тюркских (азербайджанский, кумыкский, карачаево-балкарский) — не путайте их с автохтонными кавказскими семьями!'
+      },
+      {
+        id: 'f_afro',
+        name: '5. Афразийская (семито-хамитская) макросемья',
+        area: 'Ближний Восток, Северная, Северо-Восточная и Западная Африка',
+        branches: [
+          { title: 'Семитская ветвь', langs: 'Арабский, иврит, амхарский (Эфиопия), тигринья, мальтийский; мёртв. аккадский, финикийский, арамейский, древнееврейский, геэз.' },
+          { title: 'Египетская ветвь (мёртвые)', langs: 'Древнеегипетский и коптский.' },
+          { title: 'Берберо-ливийская, Кушитская и Чадская ветви', langs: 'Берберские: кабильский, тамазигхт, туарегский (тамашек). Кушитские: сомали, оромо, беджа. Чадские: хауса (Нигерия, Нигер).' }
+        ],
+        trap: 'Арабский и иврит — родственные языки внутри семитской ветви афразийской семьи (не путать с персидским фарси, который является индоевропейским!).'
+      },
+      {
+        id: 'f_asia_other',
+        name: '6. Семьи Азии, Африки (южнее Сахары), Океании и Изоляты',
+        area: 'Весь мир',
+        branches: [
+          { title: 'Китайско-тибетская (сино-тибетская) семья', langs: 'Китайская ветвь: китайский (путунхуа/мандаринский, кантонский и др.), дунганский. Тибето-бирманская ветвь: тибетский, бирманский.' },
+          { title: 'Дравидийская семья (Южная Индия)', langs: 'Тамильский, телугу, каннада, малаялам, брахуи (анклав в Пакистане).' },
+          { title: 'Австронезийская (малайско-полинезийская) семья', langs: 'Индонезийский, малайский, яванский, тагальский (Филиппины), малагасийский (о. Мадагаскар!), полинезийские (маори, гавайский, самоанский).' },
+          { title: 'Нигеро-конголезская, Нило-сахарская и Койсанская (Африка)', langs: 'Нигеро-конголезская: группа банту (суахили, зулу, коса, руанда, конго), йоруба, игбо, фула. Нило-сахарская: масаи, нубийский, луо, канури. Койсанская (щёлкающие кликсы): !кунг, нама, хадза, сандаве.' },
+          { title: 'Языки-изоляты (вне семей)', langs: 'Баскский (Испания/Франция), японский, корейский, айнский, нивхский, бурушаски; мёртв. шумерский, эламский.' }
+        ],
+        trap: 'Ловушка: Малагасийский язык звучит на Мадагаскаре (возле Африки), но относится к Австронезийской семье! Баскский в Европе — строгий изолят!'
+      }
+    ];
+
+    const FAMILY_QUIZ_ITEMS = [
+      { lang: 'Венгерский язык', isTrap: true, correct: 'Уральская семья (финно-угорская ветвь)', options: ['Уральская семья (финно-угорская ветвь)', 'Индоевропейская семья (славянская ветвь)', 'Алтайская семья (тюркская ветвь)', 'Индоевропейская семья (романская ветвь)'], explain: 'Классическая ловушка! Венгрия находится в центре Европы, но венгерский язык неродственен соседям — он относится к угорской подгруппе финно-угорской ветви уральской семьи.' },
+      { lang: 'Осетинский язык', isTrap: true, correct: 'Индоевропейская семья (иранская ветвь)', options: ['Индоевропейская семья (иранская ветвь)', 'Нахско-дагестанская семья (кавказские языки)', 'Алтайская семья (тюркская ветвь)', 'Абхазско-адыгская семья'], explain: 'Ловушка! Осетины живут на Кавказе, но их язык — потомок скифо-сармато-аланских диалектов восточноиранской подгруппы индоевропейской семьи.' },
+      { lang: 'Румынский язык', isTrap: true, correct: 'Индоевропейская семья (романская ветвь)', options: ['Индоевропейская семья (романская ветвь)', 'Индоевропейская семья (славянская ветвь)', 'Уральская семья (угорская ветвь)', 'Алтайская семья (тюркская ветвь)'], explain: 'Ловушка! Несмотря на окружение славянскими странами и обилие славянских заимствований, румынский язык развился из народной латыни (балкано-романская подгруппа).' },
+      { lang: 'Баскский язык (Euskara)', isTrap: true, correct: 'Язык-изолят (не входит ни в одну семью)', options: ['Язык-изолят (не входит ни в одну семью)', 'Индоевропейская семья (романская ветвь)', 'Индоевропейская семья (кельтская ветвь)', 'Афразийская семья (берберская ветвь)'], explain: 'Баскский язык (в Испании и Франции) — древнейший доиндоевропейский реликт Западной Европы, генетически изолированный язык с эргативным строем.' },
+      { lang: 'Финский и эстонский языки', isTrap: true, correct: 'Уральская семья (прибалтийско-финская подгруппа)', options: ['Уральская семья (прибалтийско-финская подгруппа)', 'Индоевропейская семья (балтийская ветвь)', 'Индоевропейская семья (скандинавская подгруппа)', 'Индоевропейская семья (славянская ветвь)'], explain: 'Ловушка! Не путайте прибалтийско-финские языки (финский, эстонский — уральская семья) с балтийской группой индоевропейской семьи (литовский, латышский)!' },
+      { lang: 'Литовский и латышский языки', isTrap: true, correct: 'Индоевропейская семья (балтийская ветвь)', options: ['Индоевропейская семья (балтийская ветвь)', 'Уральская семья (прибалтийско-финская подгруппа)', 'Индоевропейская семья (славянская ветвь)', 'Индоевропейская семья (германская ветвь)'], explain: 'Литовский и латышский (вместе с вымершим древнепрусским) образуют балтийскую группу индоевропейской семьи.' },
+      { lang: 'Бретонский и валлийский языки', isTrap: true, correct: 'Индоевропейская семья (кельтская ветвь)', options: ['Индоевропейская семья (кельтская ветвь)', 'Индоевропейская семья (романская ветвь)', 'Индоевропейская семья (германская ветвь)', 'Языки-изоляты'], explain: 'Ловушка! Бретонский язык распространён на северо-западе Франции (Бретань), но он не романский, а бриттский кельтский (переселенцы из Британии).' },
+      { lang: 'Фарси (персидский) и таджикский языки', isTrap: true, correct: 'Индоевропейская семья (иранская ветвь)', options: ['Индоевропейская семья (иранская ветвь)', 'Афразийская семья (семитская ветвь)', 'Алтайская семья (тюркская ветвь)', 'Дравидийская семья'], explain: 'Ловушка! Персидский использует арабскую графику, но генетически относится не к семитским и не к тюркским языкам, а к иранской группе индоевропейской семьи.' },
+      { lang: 'Тамильский язык', isTrap: true, correct: 'Дравидийская семья (Южная Индия)', options: ['Дравидийская семья (Южная Индия)', 'Индоевропейская семья (индийская ветвь)', 'Китайско-тибетская семья', 'Австроазиатская семья'], explain: 'Ловушка! На севере Индии говорят на индоевропейских языках (хинди, бенгали), а на юге Индии — на дравидийских языках (тамильский, телугу, каннада, малаялам).' },
+      { lang: 'Малагасийский язык (о. Мадагаскар)', isTrap: true, correct: 'Австронезийская семья (малайско-полинезийская ветвь)', options: ['Австронезийская семья (малайско-полинезийская ветвь)', 'Нигеро-конголезская семья (группа банту)', 'Афразийская семья (кушитская ветвь)', 'Койсанская семья'], explain: 'Ловушка! Остров Мадагаскар находится у берегов Африки, но его заселили мореплаватели из Индонезии, поэтому малагасийский относится к австронезийской семье.' },
+      { lang: 'Суахили и зулу', isTrap: false, correct: 'Нигеро-конголезская семья (группа банту)', options: ['Нигеро-конголезская семья (группа банту)', 'Афразийская семья (семитская ветвь)', 'Нило-сахарская семья', 'Койсанская семья'], explain: 'Суахили и зулу принадлежат к крупнейшей в Африке нигеро-конголезской макросемье (группа банту с именными классами).' },
+      { lang: 'Языки !кунг и нама (с кликсами)', isTrap: false, correct: 'Койсанская макросемья (Южная Африка)', options: ['Койсанская макросемья (Южная Африка)', 'Нигеро-конголезская семья', 'Афразийская семья (чадская ветвь)', 'Нило-сахарская семья'], explain: 'Койсанские языки бушменов и готтентотов известны уникальными щёлкающими звуками (кликсами).' },
+      { lang: 'Чувашский, татарский и якутский языки', isTrap: false, correct: 'Алтайская семья (тюркская ветвь)', options: ['Алтайская семья (тюркская ветвь)', 'Уральская семья (финно-угорская ветвь)', 'Монгольская ветвь', 'Палеоазиатские языки'], explain: 'Все три языка относятся к тюркской группе (чувашский — единственный живой представитель булгарской подгруппы).' },
+      { lang: 'Калмыцкий и бурятский языки', isTrap: true, correct: 'Алтайская семья (монгольская ветвь)', options: ['Алтайская семья (монгольская ветвь)', 'Алтайская семья (тюркская ветвь)', 'Уральская семья (самодийская ветвь)', 'Тунгусо-маньчжурская ветвь'], explain: 'Калмыцкий (в Европе) и бурятский (в Сибири) относятся к монгольской ветви алтайской семьи.' },
+      { lang: 'Хеттский и тохарский языки (мёртвые)', isTrap: false, correct: 'Индоевропейская семья (вымершие ветви)', options: ['Индоевропейская семья (вымершие ветви)', 'Афразийская семья (семитская ветвь)', 'Шумеро-эламские изоляты', 'Кавказские языки'], explain: 'Хеттский (Малая Азия) и тохарские А и Б (Западный Китай) — две полностью вымершие ветви индоевропейской семьи.' }
+    ];
+
+    /* ========================================================================
+       4. ЭКЗАМЕНАЦИОННЫЕ БИЛЕТЫ (ТЕОРИЯ + ПРАКТИКА) И БЛИЦ-ТЕСТ (20 ВОПРОСОВ)
+       ======================================================================== */
+    const PRACTICE_TASKS = [
+      {
+        task: 'Определите тип фонетических процессов в словах: а) «лодка» → [лотка]; б) «вода» → [вʌда]; в) «коридор» → простореч. «колидор»; г) «восемь» (ср. лат. octo).',
+        answer: 'а) Комбинаторная регрессивная частичная контактная ассимиляция по глухости ([д] уподобился последующему глухому [к]). б) Позиционная качественная редукция безударного гласного [о] в первом предударном слоге. в) Комбинаторная дистактная диссимиляция сонорных ([р] — [р] → [л] — [р]). г) Позиционная протеза (вставка опорного согласного [в] в абсолютном начале слова).'
+      },
+      {
+        task: 'Определите способ выражения грамматического значения в парах: а) «человек — люди»; б) англ. «foot — feet»; в) «буду читать»; г) турецк. «ev-ler-im-de» (в моих домах); д) «ру́ки — руки́».',
+        answer: 'а) Супплетивизм (разные корни в одной парадигме). б) Внутренняя флексия (чередование гласных в корне). в) Аналитический способ (вспомогательный глагол). г) Синтетическая агглютинация (последовательная приклейка однозначных аффиксов). д) Словесное ударение.'
+      },
+      {
+        task: 'Определите тип переноса наименования и вид омонимии: а) «выпить три чашки»; б) «нос корабля»; в) «Эй, борода!»; г) «за́мок — замо́к»; д) «три (рубля) — три (морковь)».',
+        answer: 'а) Метонимия (перенос по смежности: сосуд → содержимое). б) Метафора (перенос по сходству). в) Синекдоха (часть вместо целого). г) Омографы (совпадают на письме, различаются ударением). д) Омоформы (совпадение в отдельных грамматических формах разных частей речи).'
+      },
+      {
+        task: 'Установите модель дистрибуции звуков: а) [и] и [ы] в русском языке (бить — быть); б) [т] и [д] в словах «том — дом»; в) взрывной [г] и фрикативный [γ] в слове «город».',
+        answer: 'а) Дополнительная (комплементарная) дистрибуция — звуки никогда не встречаются в одной позиции ([и] после мягких, [ы] после твёрдых), следовательно, это аллофоны одной фонемы. б) Контрастная дистрибуция — в одном окружении различают смысл → разные фонемы. в) Свободное варьирование — заменяют друг друга в одном окружении без изменения смысла → факультативные варианты одной фонемы.'
+      },
+      {
+        task: 'Определите тип языкового контакта и тип фразеологизма: а) галльский двадцатеричный счёт во французском языке (quatre-vingts); б) норманно-французские заимствования в английском после 1066 г.; в) «бить баклуши»; г) «закадычный друг».',
+        answer: 'а) Субстрат (следы языка побеждённого коренного населения в языке победителей). б) Суперстрат (следы языка пришлых завоевателей в сохранившемся языке побеждённых). в) Фразеологическое сращение / идиома (значение не мотивировано компонентами). г) Фразеологическое сочетание (свободное слово + фразеологически связанное).'
+      },
+      {
+        task: 'Определите генеалогическую семью и ветвь (группу) следующих языков: а) венгерский; б) осетинский; в) румынский; г) баскский; д) тамильский.',
+        answer: 'а) Уральская семья, финно-угорская ветвь (угорская подгруппа). б) Индоевропейская семья, иранская ветвь. в) Индоевропейская семья, романская ветвь. г) Язык-изолят (вне семей). д) Дравидийская семья.'
+      }
+    ];
+
+    const BLITZ_QUESTIONS = [
+      { topic: 'История языкознания', q: 'Кто впервые ввёл в науку строгую дихотомию «язык (langue)» и «речь (parole)»?', options: ['Фердинанд де Соссюр', 'Вильгельм фон Гумбольдт', 'Леонард Блумфилд', 'Ноам Хомский'], correct: 0, explain: 'Фердинанд де Соссюр обосновал разграничение языка и речи в «Курсе общей лингвистики» (1916).' },
+      { topic: 'Семиотика', q: 'Как называется уникальное свойство языка члениться на незначимые фонемы и значимые морфемы/слова?', options: ['Двойная артикуляция (А. Мартине)', 'Асимметричный дуализм (С. Карцевский)', 'Сингармонизм', 'Диглоссия (Ч. Фергюсон)'], correct: 0, explain: 'Андре Мартине назвал двухуровневое членение речи двойной артикуляцией.' },
+      { topic: 'Семиотика', q: 'К какому типу знаков по классификации Чарльза Пирса относятся обычные слова языка (например, «стол»)?', options: ['Знаки-символы', 'Знаки-иконы', 'Знаки-индексы', 'Симптомы'], correct: 0, explain: 'Подавляющее большинство слов — условные (конвенциональные) знаки-символы, не имеющие сходства с предметом.' },
+      { topic: 'Фонология', q: 'Кто из учёных Казанской лингвистической школы заложил основы теории фонемы в 1880-х гг.?', options: ['И. А. Бодуэн де Куртенэ и Н. В. Крушевский', 'Ф. Ф. Фортунатов и А. А. Шахматов', 'Л. В. Щерба и Л. Р. Зиндер', 'Н. С. Трубецкой и Р. О. Якобсон'], correct: 0, explain: 'Основоположники теории фонемы — И. А. Бодуэн де Куртенэ и Н. В. Крушевский (Казанская школа).' },
+      { topic: 'Фонология', q: 'Какой тип фонологической оппозиции по Н. С. Трубецкому образуют звуки /б/ (звонкий) и /п/ (глухой)?', options: ['Привативная', 'Градуальная', 'Эквиполентная', 'Изолированная'], correct: 0, explain: 'В привативной оппозиции один член обладает признаком (маркированный /б/ — звонкость), а другой его лишён (немаркированный /п/).' },
+      { topic: 'Фонология', q: 'В каких отношениях дистрибуции находятся русские гласные [и] и [ы]?', options: ['Дополнительная (комплементарная) дистрибуция', 'Контрастная дистрибуция', 'Свободное варьирование', 'Нейтрализация'], correct: 0, explain: '[и] употребляется только после мягких согласных, а [ы] — только после твёрдых; они не пересекаются в одной позиции.' },
+      { topic: 'Фонетика', q: 'Какой фонетический процесс происходит в слове «сбить» → [зб’ит’]?', options: ['Регрессивная ассимиляция по звонкости', 'Прогрессивная ассимиляция', 'Диссимиляция', 'Аккомодация'], correct: 0, explain: 'Последующий звонкий [б’] озвончает предыдущий глухой [с] → регрессивная ассимиляция.' },
+      { topic: 'Лексикология', q: 'К какому типу фразеологизмов по В. В. Виноградову относится оборот «бить баклуши»?', options: ['Фразеологическое сращение (идиома)', 'Фразеологическое единство', 'Фразеологическое сочетание', 'Фразеологическое выражение'], correct: 0, explain: 'Смысл оборота «бить баклуши» (бездельничать) не выводится из значений отдельных слов — это сращение.' },
+      { topic: 'Лексикология', q: 'Какой вид переноса наименования представлен в выражении «читать Пушкина»?', options: ['Метонимия', 'Метафора', 'Синекдоха', 'Энантиосемия'], correct: 0, explain: 'Метонимия — перенос по смежности (имя автора вместо его произведений).' },
+      { topic: 'Лексикология', q: 'Как называются слова, которые пишутся одинаково, но произносятся с разным ударением («за́мок — замо́к»)?', options: ['Омографы', 'Омофоны', 'Омоформы', 'Паронимы'], correct: 0, explain: 'Омографы совпадают в написании (графике), но различаются звучанием/ударением.' },
+      { topic: 'Грамматика', q: 'Какой грамматический способ представлен в паре «хороший — лучше» (англ. good — better)?', options: ['Супплетивизм', 'Внутренняя флексия', 'Редупликация', 'Агглютинация'], correct: 0, explain: 'Супплетивизм — объединение в одну парадигму слов с разными корнями.' },
+      { topic: 'Типология', q: 'К какому морфологическому типу относятся турецкий, татарский и финский языки?', options: ['Агглютинативные', 'Флективные', 'Изолирующие', 'Полисинтетические'], correct: 0, explain: 'Агглютинативные языки строят формы путём последовательного присоединения однозначных стандартных аффиксов к неизменяемому корню.' },
+      { topic: 'Типология', q: 'К какому морфологическому типу относятся чукотский и многие языки индейцев Северной Америки?', options: ['Полисинтетические (инкорпорирующие)', 'Изолирующие (корневые)', 'Флективные', 'Агглютинативные'], correct: 0, explain: 'В полисинтетических языках глагол-сказуемое включает в свой состав дополнения и обстоятельства, образуя слово-предложение.' },
+      { topic: 'Синтаксис', q: 'Кто из учёных Пражского лингвистического кружка разработал теорию актуального членения предложения (Тема и Рема)?', options: ['Вилем Матезиус', 'Николай Сергеевич Трубецкой', 'Фердинанд де Соссюр', 'Илья Романович Гальперин'], correct: 0, explain: 'Вилем Матезиус разработал учение о функциональной перспективе предложения (теме и реме).' },
+      { topic: 'Социолингвистика', q: 'Как называется ситуация, когда в обществе два языка распределены между «высокими» (религия, наука) и «низкими» (быт) сферами?', options: ['Диглоссия (Чарльз Фергюсон)', 'Координативный билингвизм', 'Интерференция', 'Гиперкоррекция'], correct: 0, explain: 'Термин «диглоссия» ввёл американский социолингвист Чарльз Фергюсон в 1959 году.' },
+      { topic: 'Социолингвистика', q: 'Как называются следы языка побеждённого коренного населения в языке народа-победителя?', options: ['Субстрат', 'Суперстрат', 'Адстрат', 'Пиджин'], correct: 0, explain: 'Субстрат (от лат. sub «под») — подоснова языка коренного населения в языке победителей.' },
+      { topic: 'Компаративистика', q: 'Чем языковой союз (по Н. С. Трубецкому) принципиально отличается от языковой семьи?', options: ['В языковом союзе нет общего праязыка и регулярных фонетических законов', 'В языковой союз входят только мёртвые языки', 'Языковой союз объединяет языки по алфавиту', 'В языковой семье нет фонетических законов'], correct: 0, explain: 'Языковой союз возникает вследствие длительного соседства неродственных или отдалённых языков и не имеет общего праязыка.' },
+      { topic: 'Языковые семьи', q: 'К какой языковой семье и ветви относится осетинский язык?', options: ['Индоевропейская семья, иранская ветвь', 'Нахско-дагестанская семья', 'Алтайская семья, тюркская ветвь', 'Абхазско-адыгская семья'], correct: 0, explain: 'Осетинский язык — представитель восточноиранской подгруппы индоевропейской семьи.' },
+      { topic: 'Языковые семьи', q: 'К какой языковой семье относится венгерский язык?', options: ['Уральская семья (финно-угорская ветвь)', 'Индоевропейская семья (славянская ветвь)', 'Алтайская семья (тюркская ветвь)', 'Язык-изолят'], correct: 0, explain: 'Венгерский язык входит в угорскую подгруппу финно-угорской ветви уральской семьи.' },
+      { topic: 'История письма', q: 'Кто впервые в истории письма ввёл отдельные буквы для обозначения гласных звуков?', options: ['Древние греки', 'Финикийцы', 'Древние египтяне', 'Шумеры'], correct: 0, explain: 'Финикийцы создали консонантное письмо (только согласные), а древние греки в VIII–VII вв. до н. э. впервые ввели буквы для гласных.' }
+    ];
+
+    /* ========================================================================
+       5. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И LOCALSTORAGE
+       ======================================================================== */
+    const STORAGE_KEY = 'lingua_universalis_mglu_v1';
+    let appState = {
+      theme: 'light',
+      favorites: [],
+      cardStatus: {}, // { termId: 'easy' | 'mid' | 'hard' }
+      pairsRounds: 0,
+      famCorrect: 0,
+      famTotal: 0
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          appState = { ...appState, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn('Не удалось загрузить прогресс:', e);
+      }
+      applyTheme(appState.theme);
+      updateGlobalStats();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Не удалось сохранить прогресс:', e);
+      }
+      updateGlobalStats();
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      if (theme === 'dark') {
+        icon.textContent = '☀️';
+        label.textContent = 'Тёплый пергамент';
+      } else {
+        icon.textContent = '🌙';
+        label.textContent = 'Ночная библиотека';
+      }
+    }
+
+    function updateGlobalStats() {
+      const masteredCount = Object.values(appState.cardStatus).filter(v => v === 'easy').length;
+      document.getElementById('globalMasteredCount').textContent = `${masteredCount} / ${TERMS_DATA.length}`;
+      document.getElementById('globalFavCount').textContent = appState.favorites.length;
+      const refFavCounter = document.getElementById('refFavCounter');
+      if (refFavCounter) refFavCounter.textContent = appState.favorites.length;
+    }
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      applyTheme(appState.theme === 'light' ? 'dark' : 'light');
+      saveState();
+    });
+
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      appState.favorites = [];
+      appState.cardStatus = {};
+      appState.pairsRounds = 0;
+      appState.famCorrect = 0;
+      appState.famTotal = 0;
+      saveState();
+      renderReference();
+      initFlashcards();
+      document.getElementById('pairsRoundsCount').textContent = '0';
+      document.getElementById('famScoreText').textContent = '0 / 0';
+    });
+
+    /* ========================================================================
+       6. НАВИГАЦИЯ ПО ВКЛАДКАМ
+       ======================================================================== */
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.section-view').forEach(v => v.classList.remove('active'));
+        tab.classList.add('active');
+        const targetId = 'view-' + tab.getAttribute('data-tab');
+        document.getElementById(targetId).classList.add('active');
+      });
+    });
+
+    /* ========================================================================
+       7. ЛОГИКА РАЗДЕЛА 1: СПРАВОЧНИК И ШПАРГАЛКИ
+       ======================================================================== */
+    let refActiveCategory = 'Все';
+    let refOnlyFav = false;
+
+    function initReference() {
+      const categories = ['Все', ...new Set(TERMS_DATA.map(t => t.category))];
+      const pillsWrap = document.getElementById('refCategoryPills');
+      pillsWrap.innerHTML = '';
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill' + (cat === refActiveCategory ? ' active' : '');
+        btn.textContent = cat;
+        btn.addEventListener('click', () => {
+          refActiveCategory = cat;
+          document.querySelectorAll('#refCategoryPills .pill').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          renderReference();
+        });
+        pillsWrap.appendChild(btn);
+      });
+
+      document.getElementById('refSearchInput').addEventListener('input', renderReference);
+      document.getElementById('toggleOnlyFavRefBtn').addEventListener('click', (e) => {
+        refOnlyFav = !refOnlyFav;
+        e.currentTarget.classList.toggle('btn-primary', refOnlyFav);
+        e.currentTarget.classList.toggle('btn-outline', !refOnlyFav);
+        renderReference();
+      });
+
+      renderReference();
+    }
+
+    function toggleFavorite(termId) {
+      const idx = appState.favorites.indexOf(termId);
+      if (idx === -1) {
+        appState.favorites.push(termId);
+      } else {
+        appState.favorites.splice(idx, 1);
+      }
+      saveState();
+      renderReference();
+      updateFlashcardFavBtn();
+    }
+
+    function renderReference() {
+      const query = document.getElementById('refSearchInput').value.trim().toLowerCase();
+      const grid = document.getElementById('termsGrid');
+      const filtered = TERMS_DATA.filter(item => {
+        if (refActiveCategory !== 'Все' && item.category !== refActiveCategory) return false;
+        if (refOnlyFav && !appState.favorites.includes(item.id)) return false;
+        if (!query) return true;
+        return (
+          item.term.toLowerCase().includes(query) ||
+          item.definition.toLowerCase().includes(query) ||
+          item.author.toLowerCase().includes(query) ||
+          item.simple.toLowerCase().includes(query)
+        );
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<p style="color:var(--text-muted); grid-column:1/-1; padding:24px; text-align:center;">По вашему запросу термины не найдены. Попробуйте изменить фильтр или строку поиска.</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isFav = appState.favorites.includes(item.id);
+        return `
+          <article class="term-card">
+            <div class="term-card-top">
+              <span class="term-badge">${item.category}</span>
+              <button type="button" class="fav-btn ${isFav ? 'active' : ''}" data-fav-id="${item.id}">
+                ${isFav ? '★ В сложных' : '☆ В сложные'}
+              </button>
+            </div>
+            <h3 class="term-title">${item.term}</h3>
+            <div class="academic-quote">
+              ${item.definition}
+              <span class="quote-author">${item.author}</span>
+            </div>
+            <div class="simple-explain">
+              <strong>Простыми словами (как для 5-летней):</strong>
+              ${item.simple}
+            </div>
+            <div class="mnemonic-box">
+              <strong>Шпаргалка:</strong> ${item.mnemonic}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-fav-id]').forEach(btn => {
+        btn.addEventListener('click', () => toggleFavorite(btn.getAttribute('data-fav-id')));
+      });
+    }
+
+    /* ========================================================================
+       8. ЛОГИКА РАЗДЕЛА 2: 3D ФЛЕШ-КАРТОЧКИ
+       ======================================================================== */
+    let fcDeck = [];
+    let fcIndex = 0;
+
+    function initFlashcards() {
+      const catSelect = document.getElementById('fcCategorySelect');
+      if (catSelect.options.length === 0) {
+        const categories = ['Все разделы', ...new Set(TERMS_DATA.map(t => t.category))];
+        categories.forEach(cat => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          catSelect.appendChild(opt);
+        });
+        catSelect.addEventListener('change', rebuildDeck);
+        document.getElementById('fcDirectionSelect').addEventListener('change', renderCurrentFlashcard);
+        document.getElementById('fcOnlyHardCheck').addEventListener('change', rebuildDeck);
+      }
+      rebuildDeck();
+    }
+
+    function rebuildDeck() {
+      const cat = document.getElementById('fcCategorySelect').value;
+      const onlyHard = document.getElementById('fcOnlyHardCheck').checked;
+      fcDeck = TERMS_DATA.filter(item => {
+        if (cat !== 'Все разделы' && item.category !== cat) return false;
+        if (onlyHard) {
+          const st = appState.cardStatus[item.id];
+          const isFav = appState.favorites.includes(item.id);
+          return isFav || st !== 'easy';
+        }
+        return true;
+      });
+      fcIndex = 0;
+      renderCurrentFlashcard();
+    }
+
+    function updateFlashcardFavBtn() {
+      if (!fcDeck.length) return;
+      const item = fcDeck[fcIndex];
+      const btn = document.getElementById('fcFavToggleBtn');
+      const isFav = appState.favorites.includes(item.id);
+      btn.classList.toggle('active', isFav);
+      btn.textContent = isFav ? '★ В сложных' : '☆ В сложные';
+    }
+
+    function renderCurrentFlashcard() {
+      const inner = document.getElementById('flashcardInner');
+      inner.classList.remove('flipped');
+
+      if (!fcDeck.length) {
+        document.getElementById('fcProgressText').textContent = '0 из 0';
+        document.getElementById('fcProgressBar').style.width = '100%';
+        document.getElementById('fcFrontTitle').textContent = 'Все карточки в этой выборке освоены!';
+        document.getElementById('fcFrontHint').textContent = 'Снимите галочку «Только сложные», чтобы повторить весь курс.';
+        document.getElementById('fcBackContent').innerHTML = '';
+        return;
+      }
+
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      const item = fcDeck[fcIndex];
+      const dir = document.getElementById('fcDirectionSelect').value;
+      const status = appState.cardStatus[item.id];
+
+      document.getElementById('fcProgressText').textContent = `Карточка ${fcIndex + 1} из ${fcDeck.length}`;
+      const pct = Math.round(((fcIndex + 1) / fcDeck.length) * 100);
+      document.getElementById('fcProgressBar').style.width = pct + '%';
+
+      document.getElementById('fcFrontBadge').textContent = item.category;
+      const statusMap = { easy: '✓ Освоено', mid: '◐ Сомневаюсь', hard: '✕ Повторить' };
+      document.getElementById('fcStatusTag').textContent = statusMap[status] || 'Новая карточка';
+
+      if (dir === 'term-to-def') {
+        document.getElementById('fcFrontTitle').textContent = item.term;
+        document.getElementById('fcFrontTitle').style.fontSize = '2rem';
+        document.getElementById('fcFrontHint').textContent = 'Вспомните точную дефиницию и авторов учебников';
+      } else {
+        document.getElementById('fcFrontTitle').textContent = item.definition;
+        document.getElementById('fcFrontTitle').style.fontSize = '1.25rem';
+        document.getElementById('fcFrontHint').textContent = 'Назовите термин и авторов';
+      }
+
+      document.getElementById('fcBackTitle').textContent = item.term;
+      document.getElementById('fcBackAuthor').textContent = item.author;
+      document.getElementById('fcBackContent').innerHTML = `
+        <p style="margin-bottom:10px; font-size:0.95rem;">${item.definition}</p>
+        <div class="simple-explain" style="margin-bottom:8px;">
+          <strong>Простыми словами:</strong> ${item.simple}
+        </div>
+        <div class="mnemonic-box"><strong>Шпаргалка:</strong> ${item.mnemonic}</div>
+      `;
+      updateFlashcardFavBtn();
+    }
+
+    document.getElementById('flashcardInner').addEventListener('click', (e) => {
+      if (e.target.closest('#fcFavToggleBtn')) return;
+      document.getElementById('flashcardInner').classList.toggle('flipped');
+    });
+
+    document.getElementById('fcFavToggleBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!fcDeck.length) return;
+      toggleFavorite(fcDeck[fcIndex].id);
+    });
+
+    function rateCurrentCard(rating) {
+      if (!fcDeck.length) return;
+      const item = fcDeck[fcIndex];
+      appState.cardStatus[item.id] = rating;
+      if (rating === 'hard' && !appState.favorites.includes(item.id)) {
+        appState.favorites.push(item.id);
+      }
+      saveState();
+      renderReference();
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderCurrentFlashcard();
+    }
+
+    document.querySelectorAll('.rate-btn').forEach(btn => {
+      btn.addEventListener('click', () => rateCurrentCard(btn.getAttribute('data-rate')));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const fcActive = document.getElementById('view-flashcards').classList.contains('active');
+      if (!fcActive || document.activeElement.tagName === 'INPUT') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        document.getElementById('flashcardInner').classList.toggle('flipped');
+      } else if (e.key === '1') {
+        rateCurrentCard('hard');
+      } else if (e.key === '2') {
+        rateCurrentCard('mid');
+      } else if (e.key === '3') {
+        rateCurrentCard('easy');
+      }
+    });
+
+    /* ========================================================================
+       9. ЛОГИКА РАЗДЕЛА 3: УЧЁНЫЕ, ШКОЛЫ И ТРУДЫ
+       ======================================================================== */
+    let selectedLeftId = null;
+    let matchedCount = 0;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initScholars() {
+      document.querySelectorAll('[data-scholar-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-scholar-mode]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const mode = btn.getAttribute('data-scholar-mode');
+          document.getElementById('scholarPairsView').style.display = mode === 'pairs' ? 'block' : 'none';
+          document.getElementById('scholarQuizView').style.display = mode === 'quiz' ? 'block' : 'none';
+        });
+      });
+
+      document.getElementById('pairsRoundsCount').textContent = appState.pairsRounds;
+      document.getElementById('newPairsRoundBtn').addEventListener('click', renderScholarPairs);
+      renderScholarPairs();
+      initScholarQuiz();
+    }
+
+    function renderScholarPairs() {
+      selectedLeftId = null;
+      matchedCount = 0;
+      const subset = shuffleArray(SCHOLARS_DATA).slice(0, 6);
+      const leftItems = shuffleArray(subset);
+      const rightItems = shuffleArray(subset);
+
+      const leftCol = document.getElementById('matchLeftCol');
+      const rightCol = document.getElementById('matchRightCol');
+
+      leftCol.innerHTML = leftItems.map(s => `
+        <button type="button" class="match-item" data-left-id="${s.id}"><strong>${s.name}</strong></button>
+      `).join('');
+
+      rightCol.innerHTML = rightItems.map(s => `
+        <button type="button" class="match-item" data-right-id="${s.id}">${s.pairText}</button>
+      `).join('');
+
+      leftCol.querySelectorAll('.match-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.classList.contains('matched')) return;
+          leftCol.querySelectorAll('.match-item').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedLeftId = btn.getAttribute('data-left-id');
+        });
+      });
+
+      rightCol.querySelectorAll('.match-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!selectedLeftId || btn.classList.contains('matched')) return;
+          const rightId = btn.getAttribute('data-right-id');
+          const leftBtn = leftCol.querySelector(`[data-left-id="${selectedLeftId}"]`);
+          if (selectedLeftId === rightId) {
+            leftBtn.classList.remove('selected');
+            leftBtn.classList.add('matched');
+            btn.classList.add('matched');
+            selectedLeftId = null;
+            matchedCount++;
+            if (matchedCount === 6) {
+              appState.pairsRounds++;
+              saveState();
+              document.getElementById('pairsRoundsCount').textContent = appState.pairsRounds;
+              setTimeout(renderScholarPairs, 900);
+            }
+          } else {
+            btn.classList.add('error');
+            setTimeout(() => btn.classList.remove('error'), 400);
+          }
+        });
+      });
+    }
+
+    let sqScore = 0;
+    let sqTotal = 0;
+
+    function initScholarQuiz() {
+      document.getElementById('sqNextBtn').addEventListener('click', renderScholarQuizQuestion);
+      renderScholarQuizQuestion();
+    }
+
+    function renderScholarQuizQuestion() {
+      const target = SCHOLARS_DATA[Math.floor(Math.random() * SCHOLARS_DATA.length)];
+      const distractors = shuffleArray(SCHOLARS_DATA.filter(s => s.id !== target.id)).slice(0, 3);
+      const choices = shuffleArray([target, ...distractors]);
+
+      const askByWork = Math.random() > 0.5;
+      document.getElementById('sqQuestionText').textContent = askByWork
+        ? `Кто из лингвистов является автором труда ${target.work} (${target.school})?`
+        : `Кому принадлежит следующая научная концепция: «${target.fact}»?`;
+
+      const optsWrap = document.getElementById('sqOptionsList');
+      const fb = document.getElementById('sqFeedbackBox');
+      const nextBtn = document.getElementById('sqNextBtn');
+      fb.classList.remove('show');
+      nextBtn.style.display = 'none';
+
+      optsWrap.innerHTML = choices.map(ch => `
+        <button type="button" class="option-btn" data-sch-id="${ch.id}">${ch.name}</button>
+      `).join('');
+
+      optsWrap.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = btn.getAttribute('data-sch-id');
+          sqTotal++;
+          optsWrap.querySelectorAll('.option-btn').forEach(b => {
+            b.disabled = true;
+            if (b.getAttribute('data-sch-id') === target.id) b.classList.add('correct');
+          });
+          if (chosen === target.id) {
+            sqScore++;
+            fb.innerHTML = `<strong>Верно!</strong> ${target.name} — ${target.school}. Труд: ${target.work}.`;
+          } else {
+            btn.classList.add('wrong');
+            fb.innerHTML = `<strong>Ошибка.</strong> Правильный ответ: <strong>${target.name}</strong> (${target.school}, ${target.work}).`;
+          }
+          document.getElementById('sqScoreText').textContent = `${sqScore} / ${sqTotal}`;
+          fb.classList.add('show');
+          nextBtn.style.display = 'inline-flex';
+        });
+      });
+    }
+
+    /* ========================================================================
+       10. ЛОГИКА РАЗДЕЛА 4: ГЕНЕАЛОГИЯ И ТРЕНАЖЁР СЕМЕЙ
+       ======================================================================== */
+    let currentFamItem = null;
+
+    function initFamilies() {
+      document.getElementById('famScoreText').textContent = `${appState.famCorrect} / ${appState.famTotal}`;
+      document.getElementById('familySearchInput').addEventListener('input', renderFamiliesTree);
+      document.getElementById('famNextBtn').addEventListener('click', nextFamilyQuiz);
+      document.getElementById('famOnlyTrapsCheck').addEventListener('change', nextFamilyQuiz);
+
+      renderFamiliesTree();
+      nextFamilyQuiz();
+    }
+
+    function renderFamiliesTree() {
+      const q = document.getElementById('familySearchInput').value.trim().toLowerCase();
+      const wrap = document.getElementById('familiesAccordion');
+
+      const filtered = FAMILIES_TREE.filter(fam => {
+        if (!q) return true;
+        const inBranches = fam.branches.some(b => b.title.toLowerCase().includes(q) || b.langs.toLowerCase().includes(q));
+        return fam.name.toLowerCase().includes(q) || fam.area.toLowerCase().includes(q) || inBranches;
+      });
+
+      wrap.innerHTML = filtered.map((fam, idx) => `
+        <div class="family-card ${idx === 0 || q ? 'open' : ''}">
+          <div class="family-header" onclick="this.parentElement.classList.toggle('open')">
+            <h3>${fam.name}</h3>
+            <span>▼</span>
+          </div>
+          <div class="family-body">
+            <p style="margin-bottom:10px; color:var(--text-muted);"><strong>Ареал:</strong> ${fam.area}</p>
+            ${fam.branches.map(b => `
+              <div class="branch-item">
+                <strong>${b.title}:</strong> ${b.langs}
+              </div>
+            `).join('')}
+            <div class="trap-alert"><strong>⚠ Внимание на экзамене:</strong> ${fam.trap}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function nextFamilyQuiz() {
+      const onlyTraps = document.getElementById('famOnlyTrapsCheck').checked;
+      const pool = onlyTraps ? FAMILY_QUIZ_ITEMS.filter(i => i.isTrap) : FAMILY_QUIZ_ITEMS;
+      currentFamItem = pool[Math.floor(Math.random() * pool.length)];
+
+      document.getElementById('famTargetLang').textContent = currentFamItem.lang;
+      const fb = document.getElementById('famFeedbackBox');
+      fb.classList.remove('show');
+
+      const opts = shuffleArray(currentFamItem.options);
+      const list = document.getElementById('famOptionsList');
+      list.innerHTML = opts.map(o => `<button type="button" class="option-btn">${o}</button>`).join('');
+
+      list.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.famTotal++;
+          list.querySelectorAll('.option-btn').forEach(b => {
+            b.disabled = true;
+            if (b.textContent === currentFamItem.correct) b.classList.add('correct');
+          });
+          if (btn.textContent === currentFamItem.correct) {
+            appState.famCorrect++;
+            fb.innerHTML = `<strong>Отлично!</strong> ${currentFamItem.explain}`;
+          } else {
+            btn.classList.add('wrong');
+            fb.innerHTML = `<strong>Неверно.</strong> ${currentFamItem.explain}`;
+          }
+          saveState();
+          document.getElementById('famScoreText').textContent = `${appState.famCorrect} / ${appState.famTotal}`;
+          fb.classList.add('show');
+        });
+      });
+    }
+
+    /* ========================================================================
+       11. ЛОГИКА РАЗДЕЛА 5: ЭКЗАМЕНАЦИОННЫЙ СИМУЛЯТОР (БИЛЕТ + ТЕСТ 20 ВОПРОСОВ)
+       ======================================================================== */
+    let ticketCounter = 1;
+    let timerSeconds = 20 * 60;
+    let timerInterval = null;
+
+    function initExam() {
+      document.querySelectorAll('[data-exam-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-exam-mode]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const mode = btn.getAttribute('data-exam-mode');
+          document.getElementById('examTicketView').style.display = mode === 'ticket' ? 'block' : 'none';
+          document.getElementById('examBlitzView').style.display = mode === 'blitz' ? 'block' : 'none';
+          if (mode === 'blitz' && blitzDeck.length === 0) startBlitzTest(BLITZ_QUESTIONS);
+        });
+      });
+
+      document.getElementById('drawNewTicketBtn').addEventListener('click', () => {
+        ticketCounter++;
+        generateTicket();
+      });
+
+      document.getElementById('revealTicketAnswersBtn').addEventListener('click', () => {
+        document.querySelectorAll('.ticket-answer').forEach(el => el.classList.toggle('visible'));
+      });
+
+      document.getElementById('toggleTimerBtn').addEventListener('click', toggleExamTimer);
+      generateTicket();
+
+      document.getElementById('restartBlitzBtn').addEventListener('click', () => startBlitzTest(BLITZ_QUESTIONS));
+      document.getElementById('retryMistakesBtn').addEventListener('click', () => {
+        if (blitzMistakes.length > 0) startBlitzTest(blitzMistakes);
+      });
+    }
+
+    function toggleExamTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      } else {
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+          }
+        }, 1000);
+      }
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('examTimerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function generateTicket() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 20 * 60;
+      updateTimerUI();
+
+      document.getElementById('ticketNumberBadge').textContent = `Билет № ${ticketCounter}`;
+      const pickedTerms = shuffleArray(TERMS_DATA).slice(0, 2);
+      const pickedPractice = PRACTICE_TASKS[Math.floor(Math.random() * PRACTICE_TASKS.length)];
+
+      const container = document.getElementById('ticketQuestionsContainer');
+      container.innerHTML = `
+        <div class="ticket-q-block">
+          <div class="ticket-q-label">Вопрос 1 (Теория • ${pickedTerms[0].category})</div>
+          <div class="ticket-q-text">${pickedTerms[0].term}</div>
+          <div class="ticket-answer">
+            <p><strong>Эталонная формулировка:</strong> ${pickedTerms[0].definition}</p>
+            <p style="font-size:0.82rem; color:var(--accent-gold-dark); margin-top:4px;"><em>Источник: ${pickedTerms[0].author}</em></p>
+            <p style="margin-top:6px;"><strong>Шпаргалка:</strong> ${pickedTerms[0].mnemonic}</p>
+          </div>
+        </div>
+        <div class="ticket-q-block">
+          <div class="ticket-q-label">Вопрос 2 (Теория • ${pickedTerms[1].category})</div>
+          <div class="ticket-q-text">${pickedTerms[1].term}</div>
+          <div class="ticket-answer">
+            <p><strong>Эталонная формулировка:</strong> ${pickedTerms[1].definition}</p>
+            <p style="font-size:0.82rem; color:var(--accent-gold-dark); margin-top:4px;"><em>Источник: ${pickedTerms[1].author}</em></p>
+            <p style="margin-top:6px;"><strong>Шпаргалка:</strong> ${pickedTerms[1].mnemonic}</p>
+          </div>
+        </div>
+        <div class="ticket-q-block" style="border-left-color: var(--accent-navy);">
+          <div class="ticket-q-label">Вопрос 3 (Практический разбор)</div>
+          <div class="ticket-q-text" style="font-family:var(--font-sans); font-size:1.05rem;">${pickedPractice.task}</div>
+          <div class="ticket-answer">
+            <p><strong>Ключ к разбору:</strong> ${pickedPractice.answer}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* Блиц-тест на 20 вопросов */
+    let blitzDeck = [];
+    let blitzIdx = 0;
+    let blitzCorrectCount = 0;
+    let blitzMistakes = [];
+
+    function startBlitzTest(questionsPool) {
+      blitzDeck = shuffleArray(questionsPool);
+      blitzIdx = 0;
+      blitzCorrectCount = 0;
+      blitzMistakes = [];
+
+      document.getElementById('blitzActiveCard').style.display = 'block';
+      document.getElementById('blitzResultCard').style.display = 'none';
+      renderBlitzQuestion();
+    }
+
+    function renderBlitzQuestion() {
+      const qObj = blitzDeck[blitzIdx];
+      document.getElementById('blitzStepBadge').textContent = `Вопрос ${blitzIdx + 1} из ${blitzDeck.length}`;
+      document.getElementById('blitzTopicLabel').textContent = qObj.topic;
+      document.getElementById('blitzProgressBar').style.width = `${Math.round(((blitzIdx + 1) / blitzDeck.length) * 100)}%`;
+      document.getElementById('blitzQuestionText').textContent = qObj.q;
+
+      const fb = document.getElementById('blitzFeedbackBox');
+      const nextBtn = document.getElementById('blitzNextBtn');
+      fb.classList.remove('show');
+      nextBtn.style.display = 'none';
+
+      const indexedOpts = qObj.options.map((text, i) => ({ text, isCorrect: i === qObj.correct }));
+      const shuffledOpts = shuffleArray(indexedOpts);
+
+      const list = document.getElementById('blitzOptionsList');
+      list.innerHTML = shuffledOpts.map((opt, idx) => `
+        <button type="button" class="option-btn" data-opt-idx="${idx}">${opt.text}</button>
+      `).join('');
+
+      list.querySelectorAll('.option-btn').forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          const picked = shuffledOpts[idx];
+          list.querySelectorAll('.option-btn').forEach((b, bIdx) => {
+            b.disabled = true;
+            if (shuffledOpts[bIdx].isCorrect) b.classList.add('correct');
+          });
+          if (picked.isCorrect) {
+            blitzCorrectCount++;
+            fb.innerHTML = `<strong>Верно!</strong> ${qObj.explain}`;
+          } else {
+            btn.classList.add('wrong');
+            blitzMistakes.push(qObj);
+            fb.innerHTML = `<strong>Ошибка.</strong> ${qObj.explain}`;
+          }
+          fb.classList.add('show');
+          nextBtn.style.display = 'inline-flex';
+        });
+      });
+    }
+
+    document.getElementById('blitzNextBtn').addEventListener('click', () => {
+      blitzIdx++;
+      if (blitzIdx < blitzDeck.length) {
+        renderBlitzQuestion();
+      } else {
+        finishBlitzTest();
+      }
+    });
+
+    function finishBlitzTest() {
+      document.getElementById('blitzActiveCard').style.display = 'none';
+      const resCard = document.getElementById('blitzResultCard');
+      resCard.style.display = 'block';
+
+      const pct = Math.round((blitzCorrectCount / blitzDeck.length) * 100);
+      let grade = 2;
+      let verdict = 'Нужно повторить теорию и заглянуть в шпаргалки';
+      if (pct >= 90) { grade = 5; verdict = 'Блестяще! Уровень «отлично» на экзамене в МГЛУ!'; }
+      else if (pct >= 75) { grade = 4; verdict = 'Хороший результат! Осталось шлифануть детали.'; }
+      else if (pct >= 60) { grade = 3; verdict = 'Удовлетворительно, но для уверенного ответа нужно ещё потренироваться.'; }
+
+      document.getElementById('blitzFinalGrade').textContent = grade;
+      document.getElementById('blitzVerdictTitle').textContent = verdict;
+      document.getElementById('blitzScoreSummary').textContent = `Правильных ответов: ${blitzCorrectCount} из ${blitzDeck.length} (${pct}%).`;
+
+      const retryBtn = document.getElementById('retryMistakesBtn');
+      const reviewWrap = document.getElementById('blitzMistakesReview');
+      if (blitzMistakes.length > 0) {
+        retryBtn.style.display = 'inline-flex';
+        reviewWrap.innerHTML = `<h4 style="font-size:1.3rem; margin-bottom:12px;">Разбор допущенных ошибок (${blitzMistakes.length}):</h4>` +
+          blitzMistakes.map(m => `
+            <div class="ticket-q-block" style="margin-bottom:10px;">
+              <div class="ticket-q-label">${m.topic}</div>
+              <p style="font-weight:600; margin-bottom:4px;">${m.q}</p>
+              <p style="color:var(--success); font-size:0.88rem;"><strong>Правильный ответ:</strong> ${m.options[m.correct]}</p>
+              <p style="font-size:0.84rem; color:var(--text-secondary); margin-top:4px;">${m.explain}</p>
+            </div>
+          `).join('');
+      } else {
+        retryBtn.style.display = 'none';
+        reviewWrap.innerHTML = '<p style="text-align:center; color:var(--success); font-weight:600;">Ни одной ошибки! Ты полностью готова к экзамену!</p>';
+      }
+    }
+
+    /* ========================================================================
+       ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
+       ======================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      initReference();
+      initFlashcards();
+      initScholars();
+      initFamilies();
+      initExam();
+    });
+  </script>
+</body>
+</html>
